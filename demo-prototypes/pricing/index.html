@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing</title>
+<style>
+:root {
+  --brand: #2f5bea;
+  --ink: #1d1d1f;
+  --muted: #6b6963;
+  --surface: #ffffff;
+  --paper: #f6f5f2;
+  --line: #e7e5e0;
+  --success: #1f9d55;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --radius-m: 10px;
+  --radius-l: 16px;
+  --text-s: 13px;
+  --text-l: 18px;
+  --text-xl: 30px;
+  --font-body: system-ui, -apple-system, sans-serif;
+  --font-heading: Georgia, "Times New Roman", serif;
+  --shadow-card: 0 8px 24px rgba(47, 91, 234, 0.14);
+}
+body { margin: 0; background: var(--paper); font-family: var(--font-body); color: var(--ink); }
+.top { display: flex; align-items: center; gap: 24px; padding: 18px 32px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.logo { font-weight: 800; font-size: var(--text-l); }
+.nav { display: flex; gap: 18px; margin-right: auto; }
+.nav-link { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; }
+.hero { text-align: center; padding: 44px 24px 16px; }
+.hero h1 { margin: 0 0 10px; font-size: 34px; letter-spacing: -0.02em; }
+.lede { margin: 0; color: var(--muted); }
+.plans { display: flex; gap: 20px; justify-content: center; padding: 24px 32px; }
+.plan { width: 230px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-l); padding: var(--space-6); display: flex; flex-direction: column; gap: 14px; }
+.plan.featured { box-shadow: var(--shadow-card); border-color: var(--brand); }
+.badge { align-self: flex-start; background: rgba(47, 91, 234, 0.1); color: var(--brand); font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.04em; }
+.title { margin: 0; font-size: 16px; }
+.price { font-size: var(--text-xl); font-weight: 700; }
+.features { margin: 0; padding: 0 0 0 18px; color: #55534e; font-size: 14px; line-height: 1.8; }
+.btn { padding: 12px 16px; border-radius: var(--radius-m); border: 1px solid #d6d3cc; background: var(--surface); font: 600 15px var(--font-body); color: var(--ink); text-decoration: none; text-align: center; }
+.btn-primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+.btn-small { padding: 6px 12px; font-size: var(--text-s); }
+.note { margin: 0; font-size: 12px; color: var(--muted); }
+.band { max-width: 740px; margin: 0 auto; padding: 28px 32px; }
+.section-title { margin: 0 0 14px; font-family: var(--font-heading); font-size: 22px; }
+.quotes { display: flex; gap: 16px; }
+.quote { flex: 1; margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-l); padding: var(--space-4); }
+.quote blockquote { margin: 0 0 12px; font-family: var(--font-heading); font-size: 17px; line-height: 1.4; }
+.who { display: flex; align-items: center; gap: 8px; font-size: var(--text-s); color: var(--muted); }
+.avatar { width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: #fff; display: inline-grid; place-items: center; font-size: 11px; font-weight: 700; }
+.qa { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-m); padding: var(--space-3) var(--space-4); margin-bottom: var(--space-2); }
+.qa summary { font-weight: 600; cursor: pointer; }
+.qa p { margin: 8px 0 0; color: var(--muted); }
+.signup { display: flex; flex-direction: column; gap: var(--space-2); max-width: 360px; }
+.field-label { font-size: var(--text-s); font-weight: 600; }
+.input { padding: 10px 12px; border: 1px solid #d6d3cc; border-radius: var(--radius-m); font: 15px var(--font-body); }
+.foot { display: flex; gap: 18px; align-items: center; padding: 24px 32px; border-top: 1px solid var(--line); margin-top: 20px; }
+.foot-link { color: var(--muted); font-size: var(--text-s); }
+.fine { margin: 0 0 0 auto; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+  <header class="top">
+    <span class="logo">Northwind</span>
+    <nav class="nav">
+      <a class="nav-link" href="#">Product</a>
+      <a class="nav-link" href="#">Pricing</a>
+      <a class="nav-link" href="#">Customers</a>
+    </nav>
+    <a class="btn btn-small" href="#">Sign in</a>
+  </header>
+
+  <section class="hero">
+    <h1>Pick a plan</h1>
+    <p class="lede">Start free, upgrade when your team grows.</p>
+  </section>
+
+  <main class="plans">
+    <div class="plan">
+      <h2 class="title">Starter</h2>
+      <div class="price">$0</div>
+      <ul class="features"><li>3 projects</li><li>Basic analytics</li></ul>
+      <button class="btn" type="button">Get started</button>
+    </div>
+    <div class="plan featured">
+      <span class="badge">Popular</span>
+      <h2 class="title">Team</h2>
+      <div class="price">$24</div>
+      <ul class="features"><li>Unlimited projects</li><li>Shared workspaces</li></ul>
+      <button class="btn" type="button">Start a trial</button>
+      <p class="note">Billed yearly</p>
+    </div>
+    <div class="plan">
+      <h2 class="title">Business</h2>
+      <div class="price">$79</div>
+      <figcaption class="who"><span class="avatar">AK</span>Ana K., Lumen</figcaption>
+      <ul class="features"><li>SSO and audit log</li><li>Custom roles</li></ul>
+      <button class="btn" type="button">Talk to sales</button>
+    </div>
+  </main>
+
+  <section class="band" style="width: 740px">
+    <h2 class="section-title">Teams like it</h2>
+    <div class="quotes">
+      <figure class="quote">
+        <blockquote>“We moved our whole roadmap over in an afternoon.”</blockquote>
+        <figcaption class="who"><span class="avatar">AK</span>Ana K., Lumen</figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote>“We moved our whole roadmap over in an afternoon.”</blockquote>
+        <figcaption class="who"><span class="avatar">AK</span>Ana K., Lumen</figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote>“The shared workspaces paid for themselves.”</blockquote>
+        <figcaption class="who"><span class="avatar">JT</span>Jo T., Fieldwork</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band">
+    <h2 class="section-title">Questions</h2>
+    <details class="qa"><summary>Can I switch plans later?</summary><p>Yes, any time.</p></details>
+    <details class="qa"><summary>Is there a discount for charities?</summary><p>Half price, always.</p></details>
+  </section>
+
+  <section class="band">
+    <form class="signup" onsubmit="return false">
+      <label class="field-label" for="email">Work email</label>
+      <input class="input" id="email" placeholder="you@company.com">
+      <button class="btn btn-primary" type="submit">Get updates</button>
+    </form>
+  </section>
+
+  <footer class="foot">
+    <a class="foot-link" href="#">Privacy</a>
+    <a class="foot-link" href="#">Terms</a>
+    <p class="fine">© Northwind</p>
+  </footer>
+</body>
+</html>
+
+<!-- osp-review:start -- added by the publisher; not in the source file -->
+<meta name="osp-review" content="{&quot;sourcePath&quot;:&quot;demo-prototypes/pricing/index.html&quot;,&quot;page&quot;:&quot;demo-prototypes/pricing/index.html&quot;,&quot;site&quot;:&quot;Spike Site&quot;,&quot;reviewer&quot;:&quot;&quot;,&quot;tracker&quot;:&quot;&quot;,&quot;stamp&quot;:true,&quot;published&quot;:true,&quot;autoReopen&quot;:true,&quot;shared&quot;:{&quot;owner&quot;:&quot;TestVaults&quot;,&quot;repo&quot;:&quot;vault-publisher-demo&quot;,&quot;api&quot;:&quot;https://api.github.com&quot;,&quot;web&quot;:&quot;https://github.com&quot;}}">
+<script src="../../assets/overlay.js"></script>
+<!-- osp-review:end -->

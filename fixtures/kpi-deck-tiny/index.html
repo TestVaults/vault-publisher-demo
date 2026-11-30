@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KPI deck (tiny)</title>
+<style>
+  body { margin: 0; background: #0f1115; color: #eef0f3; font: 16px/1.4 system-ui, -apple-system, sans-serif; }
+  .deck { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
+  .slide { box-sizing: border-box; width: 100%; height: 100%; padding: 6vh 6vw; display: none;
+    grid-template-columns: 1fr 240px; grid-template-rows: auto 1fr auto; gap: 24px;
+    grid-template-areas: "head head" "body side" "foot foot"; background: #161a22; }
+  .slide.is-current { display: grid; }
+  .slide > header { grid-area: head; }
+  .slide > .slide-body { grid-area: body; display: flex; flex-wrap: wrap; gap: 16px; align-content: flex-start; }
+  .slide > footer { grid-area: foot; color: #8b93a1; font-size: 13px; }
+  .slide > aside { grid-area: side; display: flex; flex-direction: column; gap: 8px; color: #b8bfcc; font-size: 14px; }
+  .slide h1 { margin: 0; font: 600 40px/1.1 Georgia, serif; }
+  .slide h2 { margin: 0; font: 600 28px/1.15 Georgia, serif; color: #ffd27a; }
+  .slide p { margin: 0; }
+  .stat-tile { display: flex; flex-direction: column; gap: 4px; width: 160px; padding: 16px; border-radius: 12px; background: #222838; }
+  .stat-tile b { font-size: 34px; color: #7ee0a1; }
+  .stat-tile span { font-size: 13px; color: #b8bfcc; }
+  .info-card { width: 260px; padding: 16px 18px; border-radius: 12px; background: #1d2230; border: 1px solid #2c3346; }
+  .info-card h3 { margin: 0 0 6px; font-size: 18px; }
+  .info-card p { margin: 0; color: #b8bfcc; }
+  .status-badge { display: inline-block; padding: 3px 10px; border-radius: 999px; background: #1f4d36; color: #7ee0a1; font-size: 12px; font-weight: 600; }
+  .risk-card { width: 280px; padding: 16px; border-radius: 12px; background: #3a1d22; border: 1px solid #6b2f37; }
+  .risk-card h3 { margin: 0 0 4px; color: #ff9aa6; font-size: 17px; }
+  .metric-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; width: 100%; }
+  .metric-row { display: flex; align-items: center; gap: 8px; padding: 6px 8px; background: #1b2030; border-radius: 6px; font-size: 13px; }
+  .metric-name { flex: 1; }
+  .metric-delta { color: #7ee0a1; }
+  .spark { display: flex; align-items: flex-end; gap: 2px; height: 16px; }
+  .spark i { display: block; width: 3px; background: #5b8def; }
+  .nav { position: fixed; right: 16px; bottom: 12px; color: #8b93a1; font-size: 12px; }
+</style>
+</head>
+<body>
+<main class="deck">
+  <div class="slide" data-shelf style="display:none">
+    <article class="shelf-item"><div class="stat-tile"><b>81%</b><span>Goal set</span></div></article>
+    <article class="shelf-item"><div class="info-card"><h3>Title</h3><p>Body</p></div></article>
+    <article class="shelf-item"><span class="status-badge">On track</span></article>
+  </div>
+  <section class="slide is-current" data-layout="KPI dashboard" style="display:grid">
+    <header><h1>Every measure beat target</h1></header>
+    <div class="slide-body"><div class="stat-tile"><b>18%</b><span>Lift</span></div></div>
+    <footer>Source: pilot data</footer>
+  </section>
+  <section class="slide" data-layout="Agenda" style="display:none">
+    <header><h1>Where we are going</h1></header>
+    <div class="slide-body"><div class="info-card"><h3>First</h3><p>The numbers</p></div><div class="info-card"><h3>Then</h3><p>The asks</p></div></div>
+    <footer>Agenda</footer>
+    <aside><span class="status-badge">On track</span></aside>
+  </section>
+  <div class="template-library" data-slide-library style="display:none">
+    <section class="slide" data-layout="KPI dashboard" data-tpl-group="Story" data-density="standard">
+      <header><h1>KPI dashboard</h1></header>
+      <div class="slide-body"><div class="stat-tile"><b>0%</b><span>Metric</span></div></div>
+      <footer>Source: add a source</footer>
+      <aside><span class="status-badge">Draft</span><p>Speaker cue</p></aside>
+    </section>
+    <section class="slide" data-layout="Decision memo" data-tpl-group="Strategy" data-density="dense">
+      <header><h1>Decision memo</h1></header>
+      <div class="slide-body"><div class="stat-tile"><b>0%</b><span>Metric</span></div></div>
+      <footer>Source: add a source</footer>
+      <aside><span class="status-badge">Draft</span><p>Speaker cue</p></aside>
+    </section>
+    <section class="slide" data-layout="Agenda" data-tpl-group="Results" data-density="packed">
+      <header><h1>Agenda</h1></header>
+      <div class="slide-body"><div class="stat-tile"><b>0%</b><span>Metric</span></div></div>
+      <footer>Source: add a source</footer>
+      <aside><span class="status-badge">Draft</span><p>Speaker cue</p></aside>
+    </section>
+    <section class="slide" data-layout="Title" data-tpl-group="Operations" data-density="standard">
+      <header><h1>Title</h1></header>
+      <div class="slide-body"><div class="stat-tile"><b>0%</b><span>Metric</span></div></div>
+      <footer>Source: add a source</footer>
+      <aside><span class="status-badge">Draft</span><p>Speaker cue</p></aside>
+    </section>
+    <section class="slide" data-layout="Section break" data-tpl-group="Strategy and leadership" data-density="dense">
+      <header><h1>Section break</h1></header>
+      <div class="slide-body"><div class="stat-tile"><b>0%</b><span>Metric</span></div></div>
+      <footer>Source: add a source</footer>
+      <aside><span class="status-badge">Draft</span><p>Speaker cue</p></aside>
+    </section>
+    <section class="slide" data-layout="Big number" data-tpl-group="Story" data-density="packed">
+      <header><h1>Big number</h1></header>
+      <div class="slide-body"><div class="stat-tile"><b>0%</b><span>Metric</span></div></div>
+      <footer>Source: add a source</footer>
+      <aside><span class="status-badge">Draft</span><p>Speaker cue</p></aside>
+    </section>
+    <section class="slide" data-layout="Two column" data-tpl-group="Strategy" data-density="standard">
+      <header><h1>Two column</h1></header>
+      <div class="slide-body"><div class="stat-tile"><b>0%</b><span>Metric</span></div></div>
+      <footer>Source: add a source</footer>
+      <aside><span class="status-badge">Draft</span><p>Speaker cue</p></aside>
+    </section>
+    <section class="slide" data-layout="Timeline" data-tpl-group="Results" data-density="dense">
+      <header><h1>Timeline</h1></header>
+      <div class="slide-body"><div class="stat-tile"><b>0%</b><span>Metric</span></div></div>
+      <footer>Source: add a source</footer>
+      <aside><span class="status-badge">Draft</span><p>Speaker cue</p></aside>
+    </section>
+    <section class="slide" data-layout="Quote" data-tpl-group="Operations" data-density="packed">
+      <header><h1>Quote</h1></header>
+      <div class="slide-body"><div class="stat-tile"><b>0%</b><span>Metric</span></div></div>
+      <footer>Source: add a source</footer>
+      <aside><span class="status-badge">Draft</span><p>Speaker cue</p></aside>
+    </section>
+    <section class="slide" data-layout="Team" data-tpl-group="Strategy and leadership" data-density="standard">
+      <header><h1>Team</h1></header>
+      <div class="slide-body"><div class="stat-tile"><b>0%</b><span>Metric</span></div></div>
+      <footer>Source: add a source</footer>
+      <aside><span class="status-badge">Draft</span><p>Speaker cue</p></aside>
+    </section>
+    <section class="slide" data-layout="Roadmap" data-tpl-group="Story" data-density="dense">
+      <header><h1>Roadmap</h1></header>
+      <div class="slide-body"><div class="stat-tile"><b>0%</b><span>Metric</span></div></div>
+      <footer>Source: add a source</footer>
+      <aside><span class="status-badge">Draft</span><p>Speaker cue</p></aside>
+    </section>
+    <section class="slide" data-layout="Risks" data-tpl-group="Strategy" data-density="packed">
+      <header><h1>Risks</h1></header>
+      <div class="slide-body"><div class="stat-tile"><b>0%</b><span>Metric</span></div></div>
+      <footer>Source: add a source</footer>
+      <aside><span class="status-badge">Draft</span><p>Speaker cue</p></aside>
+    </section>
+    <section class="slide" data-layout="Comparison" data-tpl-group="Results" data-density="standard">
+      <header><h1>Comparison</h1></header>
+      <div class="slide-body"><div class="stat-tile"><b>0%</b><span>Metric</span></div></div>
+      <footer>Source: add a source</footer>
+      <aside><span class="status-badge">Draft</span><p>Speaker cue</p></aside>
+    </section>
+    <section class="slide" data-layout="Funnel" data-tpl-group="Operations" data-density="dense">
+      <header><h1>Funnel</h1></header>
+      <div class="slide-body"><div class="stat-tile"><b>0%</b><span>Metric</span></div></div>
+      <footer>Source: add a source</footer>
+      <aside><span class="status-badge">Draft</span><p>Speaker cue</p></aside>
+    </section>
+    <section class="slide" data-layout="Scorecard" data-tpl-group="Strategy and leadership" data-density="packed">
+      <header><h1>Scorecard</h1></header>
+      <div class="slide-body"><div class="stat-tile"><b>0%</b><span>Metric</span></div></div>
+      <footer>Source: add a source</footer>
+      <aside><span class="status-badge">Draft</span><p>Speaker cue</p></aside>
+    </section>
+    <section class="slide" data-layout="Next steps" data-tpl-group="Story" data-density="standard">
+      <header><h1>Next steps</h1></header>
+      <div class="slide-body"><div class="stat-tile"><b>0%</b><span>Metric</span></div></div>
+      <footer>Source: add a source</footer>
+      <aside><span class="status-badge">Draft</span><p>Speaker cue</p></aside>
+    </section>
+    <section class="slide" data-layout="Org chart" data-tpl-group="Strategy" data-density="dense">
+      <header><h1>Org chart</h1></header>
+      <div class="slide-body"><div class="stat-tile"><b>0%</b><span>Metric</span></div></div>
+      <footer>Source: add a source</footer>
+      <aside><span class="status-badge">Draft</span><p>Speaker cue</p></aside>
+    </section>
+    <section class="slide" data-layout="Customer story" data-tpl-group="Results" data-density="packed">
+      <header><h1>Customer story</h1></header>
+      <div class="slide-body"><div class="stat-tile"><b>0%</b><span>Metric</span></div></div>
+      <footer>Source: add a source</footer>
+      <aside><span class="status-badge">Draft</span><p>Speaker cue</p></aside>
+    </section>
+    <section class="slide" data-layout="Market map" data-tpl-group="Operations" data-density="standard">
+      <header><h1>Market map</h1></header>
+      <div class="slide-body"><div class="stat-tile"><b>0%</b><span>Metric</span></div></div>
+      <footer>Source: add a source</footer>
+      <aside><span class="status-badge">Draft</span><p>Speaker cue</p></aside>
+    </section>
+    <section class="slide" data-layout="Pricing" data-tpl-group="Strategy and leadership" data-density="dense">
+      <header><h1>Pricing</h1></header>
+      <div class="slide-body"><div class="stat-tile"><b>0%</b><span>Metric</span></div></div>
+      <footer>Source: add a source</footer>
+      <aside><span class="status-badge">Draft</span><p>Speaker cue</p></aside>
+    </section>
+    <section class="slide" data-layout="Q&A" data-tpl-group="Story" data-density="packed">
+      <header><h1>Q&A</h1></header>
+      <div class="slide-body"><div class="stat-tile"><b>0%</b><span>Metric</span></div></div>
+      <footer>Source: add a source</footer>
+      <aside><span class="status-badge">Draft</span><p>Speaker cue</p></aside>
+    </section>
+    <section class="slide" data-layout="Appendix" data-tpl-group="Strategy" data-density="standard">
+      <header><h1>Appendix</h1></header>
+      <div class="slide-body"><div class="stat-tile"><b>0%</b><span>Metric</span></div></div>
+      <footer>Source: add a source</footer>
+      <aside><span class="status-badge">Draft</span><p>Speaker cue</p></aside>
+    </section>
+    <section class="slide" data-layout="Closing" data-tpl-group="Results" data-density="dense">
+      <header><h1>Closing</h1></header>
+      <div class="slide-body"><div class="stat-tile"><b>0%</b><span>Metric</span></div></div>
+      <footer>Source: add a source</footer>
+      <aside><span class="status-badge">Draft</span><p>Speaker cue</p></aside>
+    </section>
+  </div>
+</main>
+<div class="nav"></div>
+<script>
+(function () {
+  var shelf = document.querySelector("[data-shelf]");
+  if (shelf) shelf.style.display = "none";
+  function slides() {
+    return Array.prototype.slice.call(document.querySelectorAll(".deck > section.slide"));
+  }
+  function show(i) {
+    var all = slides();
+    i = Math.max(0, Math.min(all.length - 1, i));
+    all.forEach(function (s, j) {
+      s.classList.toggle("is-current", j === i);
+      s.style.display = j === i ? "grid" : "none";
+    });
+    var n = document.querySelector(".nav");
+    if (n) n.textContent = i + 1 + " / " + all.length;
+  }
+  function at() {
+    var all = slides();
+    for (var i = 0; i < all.length; i++) if (all[i].classList.contains("is-current")) return i;
+    return 0;
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+    if (e.key === "ArrowRight" || e.key === "PageDown") show(at() + 1);
+    if (e.key === "ArrowLeft" || e.key === "PageUp") show(at() - 1);
+  });
+  show(at());
+})();
+</script>
+</body>
+</html>
+
+<!-- osp-review:start -- added by the publisher; not in the source file -->
+<meta name="osp-review" content="{&quot;sourcePath&quot;:&quot;fixtures/kpi-deck-tiny/index.html&quot;,&quot;page&quot;:&quot;fixtures/kpi-deck-tiny/index.html&quot;,&quot;site&quot;:&quot;Spike Site&quot;,&quot;reviewer&quot;:&quot;&quot;,&quot;tracker&quot;:&quot;&quot;,&quot;stamp&quot;:true,&quot;published&quot;:true,&quot;autoReopen&quot;:true,&quot;shared&quot;:{&quot;owner&quot;:&quot;TestVaults&quot;,&quot;repo&quot;:&quot;vault-publisher-demo&quot;,&quot;api&quot;:&quot;https://api.github.com&quot;,&quot;web&quot;:&quot;https://github.com&quot;}}">
+<script src="../../assets/overlay.js"></script>
+<!-- osp-review:end -->

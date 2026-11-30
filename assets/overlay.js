@@ -1,4 +1,4 @@
-var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correction ink. White on it is 4.57:1, so the numerals inside a pin\n     clear AA on the one surface that is never the reviewer's to restyle. */\n  --co-pin: #d4421e;\n  --co-pin-soft: rgba(212, 66, 30, 0.1);\n  --co-ink: #b3351a;\n  --co-done: #6b7076;\n  --co-bg: #ffffff;\n  --co-bg-2: #f2f3f5;\n  --co-fg: #15181c;\n  --co-fg-2: #596069;\n  --co-fg-3: #6e757d;\n  --co-line: #e1e4e8;\n  --co-danger: #8e1d10;\n\n  /* The three priorities, each its own hue.\n     Deliberately none of them the pin's vermilion: that one already means\n     \"open, not yet dealt with\", and a priority wearing it would make a\n     high-priority comment and an unresolved one the same colour. So high is\n     a crimson rather than an orange-red, which is far enough from the number\n     badge beside it in a panel row to be told apart at a glance. Each pill\n     still carries its arrow as well, because a reader who cannot separate\n     the hues has to be able to read the level anyway. */\n  --co-pri-high-fg: #a3123f;\n  --co-pri-high-bg: #fdeaf0;\n  --co-pri-high-line: #f3bdd0;\n  --co-pri-medium-fg: #7a4e00;\n  --co-pri-medium-bg: #fdf2dc;\n  --co-pri-medium-line: #efd9a4;\n  --co-pri-low-fg: #1f5b7a;\n  --co-pri-low-bg: #e6f2f8;\n  --co-pri-low-line: #bbd9e9;\n\n  /* The outline over the block the cursor is on. Quieter than the mark: it\n     follows the pointer, and anything at full strength that moves with the\n     pointer is a flicker rather than a hint. */\n  --co-aim-line: rgba(212, 66, 30, 0.5);\n\n  --co-r-1: 6px;\n  --co-r-2: 8px;\n  --co-r-3: 12px;\n\n  --co-shadow:\n    0 1px 2px rgba(16, 18, 22, 0.06),\n    0 8px 24px -6px rgba(16, 18, 22, 0.18);\n  --co-shadow-pin:\n    drop-shadow(0 1px 1px rgba(0, 0, 0, 0.18))\n    drop-shadow(0 3px 6px rgba(0, 0, 0, 0.16));\n\n  /* Exponential ease-out: everything starts at speed and settles, which is\n     what makes a 180ms transition read as instant rather than as animation. */\n  --co-ease: cubic-bezier(0.22, 1, 0.36, 1);\n\n  font: 13px/20px Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif;\n  color: var(--co-fg);\n}\n\n.osp-overlay[data-theme=\"dark\"] {\n  --co-pin-soft: rgba(212, 66, 30, 0.18);\n  --co-ink: #f2603a;\n  --co-done: #7d858e;\n  --co-bg: #16181c;\n  --co-bg-2: #1e2126;\n  --co-fg: #e6e9ed;\n  --co-fg-2: #9ba3ac;\n  --co-fg-3: #7d858e;\n  --co-line: #2e333a;\n  --co-aim-line: rgba(242, 96, 58, 0.55);\n  /* The same three hues lightened for ink on a dark ground, over a wash of\n     themselves rather than a solid: a saturated chip at this size glows on\n     a dark panel, where the light theme's does not. */\n  --co-pri-high-fg: #ff9ab8;\n  --co-pri-high-bg: rgba(224, 37, 94, 0.16);\n  --co-pri-high-line: rgba(224, 37, 94, 0.42);\n  --co-pri-medium-fg: #f2c468;\n  --co-pri-medium-bg: rgba(201, 146, 24, 0.16);\n  --co-pri-medium-line: rgba(201, 146, 24, 0.42);\n  --co-pri-low-fg: #8cc8e8;\n  --co-pri-low-bg: rgba(56, 150, 200, 0.18);\n  --co-pri-low-line: rgba(56, 150, 200, 0.45);\n  --co-shadow:\n    0 1px 2px rgba(0, 0, 0, 0.5),\n    0 12px 32px -8px rgba(0, 0, 0, 0.6);\n}\n\n.osp-overlay * { box-sizing: border-box; margin: 0; padding: 0; }\n.osp-overlay [hidden] { display: none !important; }\n.osp-overlay button { font: inherit; cursor: pointer; }\n.osp-overlay svg { flex: none; display: block; }\n\n/* Numbers that sit in a fixed box have to be one width, or a pin reading 1\n   and a pin reading 11 are optically off-centre from each other. */\n.osp-overlay .co-num,\n.osp-overlay .co-time,\n.osp-overlay .co-pin span,\n.osp-overlay .co-pop-pos,\n.osp-overlay .co-filter b { font-variant-numeric: tabular-nums; }\n\n/* --- the surfaces the browser draws ---------------------------------- */\n\n/*\n * Selection, caret, focus ring and scrollbar all ship with defaults that\n * belong to no design system, and inside a shadow root they are ours to\n * set. Leaving them is the difference between a thing that was built and a\n * thing that was assembled.\n */\n.osp-overlay ::selection { background: var(--co-pin-soft); color: var(--co-fg); }\n.osp-overlay textarea,\n.osp-overlay input { caret-color: var(--co-pin); }\n\n.osp-overlay :focus-visible {\n  outline: 2px solid var(--co-pin);\n  outline-offset: 2px;\n}\n.osp-overlay textarea:focus-visible,\n.osp-overlay .co-field:focus-visible { outline: none; }\n\n.osp-overlay .co-list,\n.osp-overlay .co-pop {\n  scrollbar-width: thin;\n  scrollbar-color: var(--co-line) transparent;\n}\n.osp-overlay .co-list::-webkit-scrollbar,\n.osp-overlay .co-pop::-webkit-scrollbar { width: 10px; }\n.osp-overlay .co-list::-webkit-scrollbar-track,\n.osp-overlay .co-pop::-webkit-scrollbar-track { background: transparent; }\n.osp-overlay .co-list::-webkit-scrollbar-thumb,\n.osp-overlay .co-pop::-webkit-scrollbar-thumb {\n  background: var(--co-line);\n  border: 3px solid transparent;\n  background-clip: content-box;\n  border-radius: 999px;\n}\n.osp-overlay .co-list::-webkit-scrollbar-thumb:hover,\n.osp-overlay .co-pop::-webkit-scrollbar-thumb:hover { background: var(--co-fg-3); background-clip: content-box; }\n\n/* --- the notch -------------------------------------------------------- */\n\n.osp-overlay .co-notch {\n  position: fixed;\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  padding: 4px;\n  pointer-events: auto;\n  background: var(--co-bg);\n  border: 1px solid var(--co-line);\n  border-radius: 24px;\n  box-shadow: var(--co-shadow);\n  z-index: 1;\n  /* Picked up by the bar itself; its buttons keep their own cursor. */\n  cursor: grab;\n  touch-action: none;\n  user-select: none;\n}\n\n/* The six docks, each a fixed inset from the window's edges. A centred dock\n   stays in the middle of the window whether the panel is open or not; a\n   reader who wants it elsewhere drags it. */\n.osp-overlay .co-notch[data-dock^=\"bottom\"] { bottom: 24px; }\n.osp-overlay .co-notch[data-dock^=\"top\"] { top: 24px; }\n.osp-overlay .co-notch[data-dock$=\"-left\"] { left: 24px; }\n.osp-overlay .co-notch[data-dock$=\"-right\"] { right: 24px; }\n.osp-overlay .co-notch[data-dock=\"top\"],\n.osp-overlay .co-notch[data-dock=\"bottom\"] {\n  left: 50%;\n  transform: translateX(-50%);\n}\n.osp-overlay .co-notch[data-dragging] { cursor: grabbing; }\n.osp-overlay .co-notch[data-snapping] {\n  transition: left 0.2s var(--co-ease), top 0.2s var(--co-ease);\n}\n.osp-overlay .co-notch button { cursor: pointer; }\n\n.osp-overlay .co-notch-btn {\n  width: 32px;\n  height: 32px;\n  border: 0;\n  border-radius: 50%;\n  background: transparent;\n  color: var(--co-fg-2);\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  transition: background 0.15s, color 0.15s;\n}\n.osp-overlay .co-notch-btn:hover { background: var(--co-bg-2); color: var(--co-fg); }\n.osp-overlay .co-notch-btn[data-open] { background: var(--co-bg-2); color: var(--co-fg); }\n\n.osp-overlay .co-notch-div { width: 1px; height: 20px; background: var(--co-line); }\n\n/* The three modes, as one control with a chip that slides between them --\n   which is what makes them read as a choice of one rather than three\n   independent toggles. */\n.osp-overlay .co-modes {\n  position: relative;\n  display: flex;\n  padding: 2px;\n  border: 1px solid var(--co-line);\n  border-radius: 16px;\n  background: var(--co-bg-2);\n}\n.osp-overlay .co-mode-slider {\n  position: absolute;\n  top: 2px;\n  left: 2px;\n  width: calc(33.333% - 2px);\n  height: calc(100% - 4px);\n  background: var(--co-pin);\n  border-radius: 14px;\n  transition: transform 0.22s var(--co-ease);\n  pointer-events: none;\n}\n.osp-overlay .co-mode-slider[data-at=\"1\"] { transform: translateX(100%); }\n.osp-overlay .co-mode-slider[data-at=\"2\"] { transform: translateX(200%); }\n/* Two stops, on a published build where commenting is off. The chip is\n   sized from the number of modes rather than assuming three, or it would\n   cover a third of a control with two buttons in it. */\n.osp-overlay .co-modes[data-modes=\"2\"] .co-mode-slider { width: calc(50% - 2px); }\n\n.osp-overlay .co-mode {\n  position: relative;\n  z-index: 1;\n  padding: 5px 10px;\n  border: 0;\n  border-radius: 14px;\n  background: transparent;\n  color: var(--co-fg-2);\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  transition: color 0.2s;\n}\n.osp-overlay .co-mode[data-active] { color: #fff; }\n.osp-overlay .co-mode:not([data-active]):hover { background: var(--co-bg); color: var(--co-fg); }\n\n/* --- the notch menu --------------------------------------------------- */\n\n.osp-overlay .co-menu {\n  position: absolute;\n  bottom: calc(100% + 8px);\n  left: 0;\n  min-width: 190px;\n  padding: 4px;\n  background: var(--co-bg);\n  border: 1px solid var(--co-line);\n  border-radius: var(--co-r-3);\n  box-shadow: var(--co-shadow);\n  animation: co-rise 0.16s var(--co-ease);\n  z-index: 1;\n}\n/* A notch docked at the top opens its menu downwards, and one docked at the\n   right lines the menu up with its right edge, so it stays on screen. */\n.osp-overlay .co-notch[data-dock^=\"top\"] .co-menu { bottom: auto; top: calc(100% + 8px); }\n.osp-overlay .co-notch[data-dock$=\"-right\"] .co-menu { left: auto; right: 0; }\n.osp-overlay .co-menu-item {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  width: 100%;\n  padding: 7px 10px;\n  border: 0;\n  border-radius: var(--co-r-2);\n  background: transparent;\n  color: var(--co-fg);\n  white-space: nowrap;\n  text-align: left;\n  transition: background 0.15s;\n}\n.osp-overlay .co-menu-item svg { color: var(--co-fg-2); }\n.osp-overlay .co-menu-item:hover { background: var(--co-bg-2); }\n.osp-overlay .co-menu-item:hover svg { color: var(--co-fg); }\n/* Offered but not available, rather than missing: a row that disappears\n   when there is nothing to export leaves the reviewer wondering whether\n   exporting is a thing this does at all. */\n.osp-overlay .co-menu-item[disabled] { color: var(--co-fg-3); cursor: default; }\n.osp-overlay .co-menu-item[disabled] svg { opacity: 0.5; }\n.osp-overlay .co-menu-item[disabled]:hover { background: transparent; }\n.osp-overlay .co-menu-item[disabled]:hover svg { color: var(--co-fg-2); }\n.osp-overlay .co-menu-rule { height: 1px; margin: 4px 0; background: var(--co-line); }\n.osp-overlay .co-menu-key {\n  margin-left: auto;\n  padding-left: 16px;\n  color: var(--co-fg-3);\n  font-size: 11px;\n}\n\n/* --- pins ------------------------------------------------------------- */\n\n/* The container sits at the document origin, so a pin's coordinates are\n   document coordinates and scrolling moves nothing. */\n.osp-overlay .co-pins { position: absolute; top: 0; left: 0; }\n\n/*\n * The mark. A disc on a stem whose tip is the point that was clicked, drawn\n * with a ring in the overlay's own ground so it separates from whatever the\n * reviewer's page put underneath it -- body text, a photograph, a dark\n * callout. A pin that needs the page to be a particular colour to be\n * readable is a pin that fails on the page it was most needed.\n */\n.osp-overlay .co-pin {\n  position: absolute;\n  width: 32px;\n  height: 32px;\n  padding: 0;\n  border: 0;\n  background: transparent;\n  pointer-events: auto;\n  /* The sharp corner is at (5, 27) inside the box, so this puts that corner\n     -- not the box, and not the tag's middle -- on the point that was\n     clicked, and growing from the same origin drops it onto the point. */\n  transform: translate(-5px, -27px);\n  transform-origin: 5px 27px;\n  filter: var(--co-shadow-pin);\n  transition: filter 0.18s var(--co-ease);\n  -webkit-user-select: none;\n  user-select: none;\n}\n.osp-overlay .co-pin svg { position: absolute; inset: 0; width: 100%; height: 100%; }\n/* The ring that holds the mark off the reviewer's own content. It lives\n   here rather than on the element so it follows the theme. */\n.osp-overlay .co-pin svg path { stroke: var(--co-bg); }\n.osp-overlay .co-pin span {\n  position: absolute;\n  left: 5px;\n  top: 3px;\n  width: 24px;\n  height: 24px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  color: #fff;\n  font-size: 12px;\n  font-weight: 650;\n  line-height: 1;\n  letter-spacing: -0.01em;\n  pointer-events: none;\n}\n.osp-overlay .co-pin:hover {\n  filter:\n    drop-shadow(0 1px 1px rgba(0, 0, 0, 0.2))\n    drop-shadow(0 6px 12px rgba(0, 0, 0, 0.22));\n}\n.osp-overlay .co-pin[data-selected] { z-index: 2; }\n.osp-overlay .co-pin:focus-visible { outline-offset: 1px; border-radius: 999px; }\n\n/* The mark being written, before it is a comment. */\n.osp-overlay .co-ghost { pointer-events: none; animation: co-pin-drop 0.24s var(--co-ease); }\n\n@keyframes co-pin-drop {\n  from { transform: translate(-5px, -33px) scale(0.4); opacity: 0; }\n  to { transform: translate(-5px, -27px) scale(1); opacity: 1; }\n}\n\n@keyframes co-rise {\n  from { opacity: 0; transform: translateY(4px); }\n  to { opacity: 1; transform: translateY(0); }\n}\n\n/* --- the block under the cursor --------------------------------------- */\n\n/*\n * Which block a click would mark. It sits at the document origin like the\n * pins, so it travels with the text and needs no scroll handler, and it is\n * drawn in here rather than on the page's own element so that nothing about\n * the article being reviewed is changed by looking at it.\n *\n * The transition is on the box itself, so moving between two paragraphs\n * glides rather than cuts -- which is what makes it read as one pointer\n * rather than as two separate highlights appearing.\n */\n.osp-overlay .co-aim {\n  position: absolute;\n  pointer-events: none;\n  border-radius: 5px;\n  background: var(--co-pin-soft);\n  box-shadow: inset 0 0 0 1.5px var(--co-aim-line);\n  transition:\n    left 0.12s var(--co-ease),\n    top 0.12s var(--co-ease),\n    width 0.12s var(--co-ease),\n    height 0.12s var(--co-ease),\n    box-shadow 0.12s var(--co-ease);\n}\n/* Chosen, not hovered. Firmer, because the decision has been made and the\n   outline now says what the comment being written is about. */\n.osp-overlay .co-aim[data-locked] {\n  box-shadow: inset 0 0 0 2px var(--co-pin);\n}\n\n/* --- the capture layer ------------------------------------------------ */\n\n/* Comment mode takes every click so that dropping a pin on a link does not\n   also follow the link. The cursor carries the mode, so there is never a\n   question of which one you are in. */\n.osp-overlay .co-capture {\n  position: fixed;\n  inset: 0;\n  pointer-events: auto;\n  cursor: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 32 32'%3E%3Cpath d='M13 3 L21 3 A8 8 0 0 1 29 11 L29 19 A8 8 0 0 1 21 27 L5 27 L5 11 A8 8 0 0 1 13 3 Z' fill='%23d4421e' stroke='%23ffffff' stroke-width='5' stroke-linejoin='round' paint-order='stroke'/%3E%3Cpath d='M17 10v10M12 15h10' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E\") 4 25, crosshair;\n}\n\n/* --- the side panel --------------------------------------------------- */\n\n.osp-overlay .co-panel {\n  position: fixed;\n  top: 8px;\n  height: calc(100vh - 16px);\n  width: 320px;\n  display: flex;\n  flex-direction: column;\n  overflow: hidden;\n  pointer-events: auto;\n  background: var(--co-bg);\n  border: 1px solid var(--co-line);\n  border-radius: var(--co-r-3);\n  box-shadow: var(--co-shadow);\n  font-size: 11px;\n  z-index: 1;\n}\n.osp-overlay .co-panel[data-side=\"right\"] {\n  right: 8px;\n  animation: co-slide-right 0.2s var(--co-ease);\n}\n.osp-overlay .co-panel[data-side=\"left\"] {\n  left: 8px;\n  animation: co-slide-left 0.2s var(--co-ease);\n}\n\n@keyframes co-slide-right {\n  from { opacity: 0; transform: translateX(12px); }\n  to { opacity: 1; transform: translateX(0); }\n}\n@keyframes co-slide-left {\n  from { opacity: 0; transform: translateX(-12px); }\n  to { opacity: 1; transform: translateX(0); }\n}\n\n.osp-overlay .co-resizer {\n  position: absolute;\n  top: 0;\n  bottom: 0;\n  width: 6px;\n  cursor: ew-resize;\n  background: transparent;\n  transition: background 0.1s;\n  z-index: 2;\n}\n.osp-overlay .co-panel[data-side=\"right\"] .co-resizer { left: 0; }\n.osp-overlay .co-panel[data-side=\"left\"] .co-resizer { right: 0; }\n.osp-overlay .co-resizer:hover,\n.osp-overlay .co-resizer[data-dragging] { background: var(--co-pin); opacity: 0.3; }\n\n/*\n * The head says how much work is left, not what the panel is called.\n *\n * It was a centred title reading \"Review comments\", which is a label for a\n * thing already on screen: by the time it can be read the reviewer has\n * opened the panel and knows what it is. The one question a review panel is\n * asked first is how much is still open, and the second is how old the\n * newest mark is, so those are the two lines, left-aligned and read as a\n * sentence rather than centred as a caption.\n *\n * The two buttons are taken out of the flow. Left in the row they shortened\n * every line beneath them, which clipped the end off the meta line; pinned\n * to the corner they shorten the first line only.\n */\n.osp-overlay .co-panel-head {\n  position: relative;\n  flex: none;\n  padding: 11px 8px 10px 16px;\n  border-bottom: 1px solid var(--co-line);\n}\n.osp-overlay .co-panel-tally {\n  padding-right: 56px;\n  color: var(--co-fg);\n  font-size: 14px;\n  font-weight: 600;\n  line-height: 18px;\n  letter-spacing: -0.01em;\n}\n.osp-overlay .co-panel-meta {\n  margin-top: 2px;\n  color: var(--co-fg-3);\n  font-size: 11px;\n  line-height: 15px;\n}\n.osp-overlay .co-panel-acts {\n  position: absolute;\n  top: 8px;\n  right: 8px;\n  display: flex;\n  gap: 2px;\n}\n\n.osp-overlay .co-icon-btn {\n  width: 24px;\n  height: 24px;\n  flex: none;\n  border: 0;\n  border-radius: var(--co-r-1);\n  background: transparent;\n  color: var(--co-fg-2);\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  transition: background 0.12s, color 0.12s;\n}\n.osp-overlay .co-icon-btn:hover { background: var(--co-bg-2); color: var(--co-fg); }\n\n/* The filter and the order on one line. With a two-line head above it,\n   a filter row and an order row of their own made three bands of chrome\n   before the first comment.\n\n   The margin underneath is the list's breathing space, held here rather\n   than as padding on the list itself: see co-list for why a scroll\n   container's top padding is a strip a sticky heading cannot cover. */\n.osp-overlay .co-controls {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex: none;\n  margin: 8px 8px 7px;\n}\n\n.osp-overlay .co-filters {\n  position: relative;\n  display: flex;\n  flex: 1;\n  min-width: 0;\n  padding: 2px;\n  border: 1px solid var(--co-line);\n  border-radius: 14px;\n  background: var(--co-bg-2);\n}\n.osp-overlay .co-filter-slider {\n  position: absolute;\n  top: 2px;\n  left: 2px;\n  width: calc(33.333% - 2px);\n  height: calc(100% - 4px);\n  background: var(--co-pin);\n  border-radius: 12px;\n  transition: transform 0.22s var(--co-ease);\n  pointer-events: none;\n}\n.osp-overlay .co-filter-slider[data-at=\"1\"] { transform: translateX(100%); }\n.osp-overlay .co-filter-slider[data-at=\"2\"] { transform: translateX(200%); }\n.osp-overlay .co-filter {\n  position: relative;\n  z-index: 1;\n  flex: 1;\n  padding: 4px 0;\n  border: 0;\n  border-radius: 12px;\n  background: transparent;\n  color: var(--co-fg-2);\n  font-size: 11px;\n  line-height: 16px;\n  text-align: center;\n  transition: color 0.15s;\n}\n/* The count rides inside the label, so the scope of a filter is readable\n   before it is chosen rather than after. */\n.osp-overlay .co-filter b { font-weight: 550; opacity: 0.75; }\n.osp-overlay .co-filter[data-active] { color: #fff; }\n.osp-overlay .co-filter[data-active] b { opacity: 0.85; }\n.osp-overlay .co-filter:not([data-active]):hover { color: var(--co-fg); }\n\n/*\n * The order the list is in: one chip on the end of the filter row.\n *\n * It has been three things. A small grey word right-aligned in a row of its\n * own, naming the order it would switch *to* -- unseen as a control, and\n * backwards once seen. Then a labelled pair built like the filter row, which\n * fixed both but cost a whole band of chrome, and once the head above it\n * grew to two lines that was three layers before the first comment.\n *\n * So: a chip, on the line the filters already own. It names the order in\n * force rather than the one it would switch to, and the arrows carry the\n * toggle. A bordered chip at the pill's own height reads as a control where\n * a bare word in an empty row did not, which was the original complaint.\n */\n.osp-overlay .co-sort {\n  display: flex;\n  align-items: center;\n  gap: 5px;\n  flex: none;\n  padding: 4px 9px;\n  border: 1px solid var(--co-line);\n  border-radius: 14px;\n  background: var(--co-bg-2);\n  color: var(--co-fg-2);\n  font-size: 11px;\n  line-height: 16px;\n  white-space: nowrap;\n  transition: color 0.14s, border-color 0.14s;\n}\n.osp-overlay .co-sort:hover { color: var(--co-fg); border-color: var(--co-fg-3); }\n.osp-overlay .co-sort svg { opacity: 0.7; }\n\n/*\n * No padding at the top, deliberately.\n *\n * A sticky child is held inside the scroll container's *content* box, not\n * its padding box -- so with `padding-top: 4px` here, a heading asking for\n * `top: 0` came to rest 4px down, and rows scrolled past in the strip of\n * bare panel above it. The breathing space the padding gave the first\n * element belongs above the scroll container instead, as a margin under the\n * controls -- space nothing can scroll through, rather than space the list\n * owns and a stuck heading cannot cover.\n */\n.osp-overlay .co-list { flex: 1; overflow-y: auto; padding: 0 0 8px; }\n\n/*\n * The page a run of rows belongs to.\n *\n * Sticky, because the list is now long enough to scroll past the heading\n * that says which page the rows under the cursor are about -- which is the\n * one fact a grouped list must never make the reader scroll back for. The\n * page being read is named \"This page\" rather than by its filename: it is\n * the group that needs no identifying, and saying so is shorter than\n * saying which.\n */\n.osp-overlay .co-group {\n  position: sticky;\n  top: 0;\n  z-index: 1;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 10px 16px 4px;\n  background: var(--co-bg);\n  color: var(--co-fg-3);\n  font-size: 10px;\n  font-weight: 550;\n  letter-spacing: 0.06em;\n  text-transform: uppercase;\n}\n.osp-overlay .co-group[data-here] { color: var(--co-fg-2); }\n.osp-overlay .co-group-name {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.osp-overlay .co-group-count {\n  flex: none;\n  font-variant-numeric: tabular-nums;\n  letter-spacing: 0;\n}\n/* The kind, as a glyph in front of the name: a file for a note, a window for\n   a page that was published as it was found. Dimmer than the name, which is\n   the part being read. */\n.osp-overlay .co-group svg { opacity: 0.7; }\n\n.osp-overlay .co-row { display: block; padding: 2px 8px; cursor: pointer; }\n/* A row for another page is an anchor, so it arrives wearing the browser's\n   link colour and underline. */\n.osp-overlay a.co-row { color: inherit; text-decoration: none; }\n.osp-overlay .co-row-card {\n  display: flex;\n  align-items: flex-start;\n  gap: 10px;\n  padding: 8px;\n  border-radius: var(--co-r-2);\n  transition: background 0.12s;\n}\n.osp-overlay .co-row:hover .co-row-card { background: var(--co-bg-2); }\n.osp-overlay .co-row[data-selected] .co-row-card { background: var(--co-pin-soft); }\n.osp-overlay .co-row[data-resolved] .co-row-name strong {\n  color: var(--co-fg-2);\n  font-weight: 450;\n}\n.osp-overlay .co-row[data-resolved] .co-row-text { color: var(--co-fg-3); }\n\n.osp-overlay .co-num {\n  flex: none;\n  width: 22px;\n  height: 22px;\n  border-radius: 999px;\n  background: var(--co-pin);\n  color: #fff;\n  font-size: 11px;\n  font-weight: 650;\n  line-height: 1;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\n.osp-overlay .co-row[data-resolved] .co-num,\n.osp-overlay .co-row[data-orphan] .co-num { background: var(--co-done); }\n\n.osp-overlay .co-row-body { flex: 1; min-width: 0; }\n.osp-overlay .co-row-name {\n  display: flex;\n  align-items: baseline;\n  gap: 6px;\n  min-width: 0;\n}\n.osp-overlay .co-row-name strong {\n  font-weight: 550;\n  font-size: 13px;\n  line-height: 22px;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  min-width: 0;\n}\n/*\n * The pill on a comment no person typed. Deliberately not coloured: it is a\n * fact about where a comment came from, not a judgement about it, and the\n * one hue in here is spoken for.\n */\n.osp-overlay .co-tag {\n  flex: none;\n  padding: 1px 6px;\n  border: 1px solid var(--co-line);\n  border-radius: 999px;\n  background: var(--co-bg-2);\n  color: var(--co-fg-2);\n  font-size: 10px;\n  font-weight: 550;\n  line-height: 14px;\n  letter-spacing: 0.04em;\n  text-transform: uppercase;\n}\n\n/*\n * The same pill carrying an issue number instead of a word, so it keeps the\n * number's own casing and is drawn in the ink: it is the one thing in a row\n * that leads somewhere off the page.\n */\n.osp-overlay a.co-tag[data-ext] {\n  color: var(--co-ink);\n  text-transform: none;\n  letter-spacing: 0;\n  text-decoration: none;\n}\n.osp-overlay a.co-tag[data-ext]:hover { border-color: var(--co-ink); }\n\n.osp-overlay .co-time { flex: none; white-space: nowrap; color: var(--co-fg-2); font-size: 11px; }\n/* In a panel row the time goes to the far edge, so the dates line up in a\n   column of their own instead of sitting wherever the name and the pills\n   happen to end. It is the one thing in a row nobody reads on purpose. */\n.osp-overlay .co-row-name .co-time { margin-left: auto; }\n\n.osp-overlay .co-row-text {\n  margin: 1px 0 0;\n  color: var(--co-fg-2);\n  font-size: 11px;\n  line-height: 16px;\n  display: -webkit-box;\n  -webkit-line-clamp: 3;\n  line-clamp: 3;\n  -webkit-box-orient: vertical;\n  overflow: hidden;\n}\n/*\n * The foot of a row: where the comment went, and what it is about.\n *\n * The priority spent a while down here, against the quote, and the issue\n * pill sat on the top line beside the name. They have swapped. The popup\n * puts the level in its title bar, at the top of the card, and a reviewer\n * moving between the list and the card should find the same fact in the\n * same place in both -- so the level goes up and the issue comes down,\n * where it is also out of the way of the name and the date.\n */\n.osp-overlay .co-row-foot {\n  display: flex;\n  align-items: center;\n  gap: 7px;\n  min-width: 0;\n  margin-top: 5px;\n}\n/* One line here, whatever it is elsewhere: a row is a summary, and three\n   lines of quoted prose in it would bury the comment above them. */\n.osp-overlay .co-row-foot .co-quote {\n  flex: 1;\n  min-width: 0;\n  margin-top: 0;\n  font-style: italic;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.osp-overlay .co-row-meta { margin-top: 4px; color: var(--co-fg-3); font-size: 11px; }\n\n.osp-overlay .co-quote {\n  padding-left: 7px;\n  border-left: 1px solid var(--co-line);\n  color: var(--co-fg-2);\n  font-size: 11px;\n  line-height: 16px;\n  overflow-wrap: break-word;\n}\n.osp-overlay .co-row .co-quote { margin-top: 5px; }\n.osp-overlay .co-warn { color: var(--co-ink); font-size: 11px; line-height: 16px; }\n.osp-overlay .co-row .co-warn { margin-top: 4px; }\n\n.osp-overlay .co-empty {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 10px;\n  padding: 48px 28px;\n  text-align: center;\n  color: var(--co-fg-2);\n}\n.osp-overlay .co-empty svg { color: var(--co-fg-3); opacity: 0.55; }\n.osp-overlay .co-empty-title { color: var(--co-fg); font-size: 13px; font-weight: 550; }\n.osp-overlay .co-empty-text { font-size: 11px; line-height: 17px; max-width: 24ch; }\n\n/*\n * Which page a row is on, when the list is one flat queue and the headings\n * are not there to say it.\n *\n * Above the author rather than beside them: it is where the comment is, not\n * who wrote it, and a row whose first line answers \"where\" reads in the\n * order the question is asked.\n */\n.osp-overlay .co-row-page {\n  display: flex;\n  align-items: center;\n  gap: 5px;\n  margin-bottom: 2px;\n  color: var(--co-fg-3);\n  font-size: 10px;\n  line-height: 14px;\n  min-width: 0;\n}\n.osp-overlay .co-row-page span {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.osp-overlay .co-row-page svg { opacity: 0.8; }\n/*\n * Which screen of an application a comment was left on.\n *\n * Set in the monospace face and boxed, because it is an address rather than\n * a name: \"#/settings\" read in the panel has to be recognisable as the thing\n * in the address bar when the reviewer gets there. It is the one label in a\n * row that is not prose, so it is the one that should not be set like prose.\n */\n.osp-overlay .co-row-screen {\n  flex: none;\n  max-width: 55%;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  padding: 0 4px;\n  border: 1px solid var(--co-line);\n  border-radius: 4px;\n  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\n  font-size: 9px;\n  line-height: 13px;\n  color: var(--co-fg-2);\n}\n\n/* A row that leads to another page rather than opening a pin on this one.\n   Said with the number badge, which is the part that means \"there is a mark\n   over there wearing this\": hollow here, because the mark is not on screen\n   to be pointed at. */\n.osp-overlay .co-row[data-away] .co-num {\n  background: transparent;\n  border: 1px solid var(--co-line);\n  color: var(--co-fg-2);\n}\n.osp-overlay a.co-row[data-away]:hover .co-num { border-color: var(--co-fg-3); color: var(--co-fg); }\n/* A comment with no page recorded against it -- one written into the review\n   file by hand. It is listed, but there is nowhere for it to lead. */\n.osp-overlay div.co-row[data-away] { cursor: default; }\n\n/* --- the comment popup ------------------------------------------------ */\n\n.osp-overlay .co-pop {\n  position: absolute;\n  width: 360px;\n  max-height: 400px;\n  overflow-y: auto;\n  pointer-events: auto;\n  background: var(--co-bg);\n  border: 1px solid var(--co-line);\n  border-radius: var(--co-r-3);\n  box-shadow: var(--co-shadow);\n  color: var(--co-fg);\n  animation: co-rise 0.15s var(--co-ease);\n  z-index: 2;\n}\n\n/*\n * Stepping from one mark to the next, as a move rather than a cut.\n *\n * The arrows swapped the card's contents where it stood, which left a\n * reviewer to work out for themselves that the card was now about\n * something else -- and about words that were often not on screen at all.\n * So the card travels to the next pin while the page scrolls it into view,\n * and its new contents fade up rather than appearing mid-flight. The two\n * movements are the same length, so they read as one.\n *\n * Only while a step is in progress: the attribute is set by the script for\n * the duration and dropped afterwards, so the card still follows a reflow\n * instantly, and still rises into place rather than sliding in when it is\n * opened for the first time.\n */\n.osp-overlay .co-pop[data-gliding] {\n  transition: left 0.34s var(--co-ease), top 0.34s var(--co-ease);\n}\n.osp-overlay .co-pop[data-gliding] > * { animation: co-fade 0.3s var(--co-ease); }\n@keyframes co-fade {\n  from { opacity: 0; }\n  to { opacity: 1; }\n}\n\n/*\n * The title bar: what this is, how much it is asking for, and what can be\n * done to it. Three things, left to right, and the actions pushed to the far\n * edge so the eye has one place to look for a button rather than a row that\n * reflows as a quotation gets longer.\n */\n.osp-overlay .co-pop-head {\n  display: flex;\n  align-items: center;\n  gap: 9px;\n  min-height: 40px;\n  padding: 6px 8px 6px 14px;\n  border-bottom: 1px solid var(--co-line);\n  background: var(--co-bg-2);\n}\n/*\n * Which mark this is, and how many the page has.\n *\n * It said \"Comment\", which the thing it titles is self-evidently already.\n * The number is the pin's own -- comments are numbered by age within a page\n * and so is this -- so the head ties the card to the mark under it and says\n * how far through the page the reviewer is, which is what the arrows beside\n * it are for.\n */\n.osp-overlay .co-pop-pos {\n  flex: none;\n  font-size: 13px;\n  font-weight: 600;\n  letter-spacing: 0.01em;\n}\n.osp-overlay .co-pop-pos span { color: var(--co-fg-3); font-weight: 450; }\n.osp-overlay .co-pop-acts {\n  display: flex;\n  align-items: center;\n  gap: 2px;\n  flex: none;\n  margin-left: auto;\n}\n\n/*\n * Priority as three hues, each carrying its arrow.\n *\n * Three levels read as a scale, and a scale is read fastest by colour, so\n * each level is drawn in its own: crimson, amber, blue. None of them is the\n * pin's vermilion, which already means \"open, not dealt with\" -- see the\n * tokens above for why that boundary is worth keeping. The arrow stays in\n * every pill, because colour alone is not a label: a reader who cannot\n * separate crimson from amber still has to be able to tell high from medium.\n *\n * One rule set serves the pill in the popup, the three buttons in the draft,\n * the rows of the priority menu and the chip in a panel row, so a level is\n * the same colour wherever it appears.\n */\n.osp-overlay .co-pri,\n.osp-overlay .co-pri-opt,\n.osp-overlay .co-row-pri {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  flex: none;\n  padding: 2px 9px;\n  border: 1px solid var(--co-line);\n  border-radius: 999px;\n  background: var(--co-bg-2);\n  color: var(--co-fg-2);\n  font: inherit;\n  font-size: 11px;\n  font-weight: 550;\n  line-height: 15px;\n  transition: background 0.14s, color 0.14s, border-color 0.14s;\n}\n.osp-overlay .co-pri-mark {\n  width: 8px;\n  text-align: center;\n  font-weight: 700;\n}\n\n/* The one place the hue is named, so every pill of a level matches. */\n.osp-overlay [data-level=\"high\"] {\n  --co-pri-fg: var(--co-pri-high-fg);\n  --co-pri-bg: var(--co-pri-high-bg);\n  --co-pri-line: var(--co-pri-high-line);\n}\n.osp-overlay [data-level=\"medium\"] {\n  --co-pri-fg: var(--co-pri-medium-fg);\n  --co-pri-bg: var(--co-pri-medium-bg);\n  --co-pri-line: var(--co-pri-medium-line);\n}\n.osp-overlay [data-level=\"low\"] {\n  --co-pri-fg: var(--co-pri-low-fg);\n  --co-pri-bg: var(--co-pri-low-bg);\n  --co-pri-line: var(--co-pri-low-line);\n}\n\n.osp-overlay .co-pri[data-level],\n.osp-overlay .co-row-pri[data-level] {\n  background: var(--co-pri-bg);\n  border-color: var(--co-pri-line);\n  color: var(--co-pri-fg);\n}\n.osp-overlay .co-pri[data-level]:hover { border-color: var(--co-pri-fg); }\n\n/* A comment on another page is read in the panel rather than against its\n   pin, so the chip is the only thing saying how much it is asking for. It\n   is quieter than the popup's pill -- the row already carries a number, a\n   name and sometimes an issue -- and says the level with its arrow and hue\n   rather than repeating the word. */\n.osp-overlay .co-row-pri {\n  padding: 1px 6px;\n  font-size: 10px;\n  line-height: 14px;\n  letter-spacing: 0.04em;\n  text-transform: uppercase;\n}\n.osp-overlay .co-row[data-resolved] .co-row-pri {\n  background: var(--co-bg-2);\n  border-color: var(--co-line);\n  color: var(--co-fg-3);\n}\n\n/*\n * What the comment is attached to, quoted above it.\n *\n * A band rather than a line of text, so \"this is the page talking\" and \"this\n * is a person talking\" are told apart before either is read.\n */\n.osp-overlay .co-pop-sel {\n  display: flex;\n  align-items: flex-start;\n  margin: 12px 16px 0;\n  padding: 8px 10px;\n  border-left: 2px solid var(--co-pin);\n  border-radius: 0 var(--co-r-1) var(--co-r-1) 0;\n  background: var(--co-pin-soft);\n}\n/* Drained, like the pin, once there is nothing left to do about it. */\n.osp-overlay .co-pop-sel[data-resolved],\n.osp-overlay .co-pop-sel[data-orphan] {\n  border-left-color: var(--co-done);\n  background: var(--co-bg-2);\n}\n.osp-overlay .co-pop-quote {\n  flex: 1;\n  min-width: 0;\n  color: var(--co-fg-2);\n  font-size: 12px;\n  line-height: 17px;\n  font-style: italic;\n  overflow-wrap: break-word;\n  display: -webkit-box;\n  -webkit-line-clamp: 3;\n  line-clamp: 3;\n  -webkit-box-orient: vertical;\n  overflow: hidden;\n}\n.osp-overlay .co-pop-btn {\n  width: 26px;\n  height: 26px;\n  border: 0;\n  border-radius: var(--co-r-1);\n  background: transparent;\n  color: var(--co-fg-2);\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  transition: background 0.12s, color 0.12s;\n}\n.osp-overlay .co-pop-btn:hover { background: var(--co-bg-2); color: var(--co-fg); }\n.osp-overlay .co-pop-btn[data-on] { color: var(--co-pin); }\n\n/*\n * An arrow with nowhere to go, and an arrow that leaves the page.\n *\n * The arrows walk the whole review, so the next mark is often on another\n * page -- a navigation rather than a scroll, which is a bigger thing than\n * the control looks like it does. The title says which page, but a title is\n * read only by somebody who already wondered; the dot is what makes them\n * wonder, and it costs four pixels.\n */\n.osp-overlay .co-pop-btn:disabled { opacity: 0.3; }\n.osp-overlay .co-pop-btn:disabled:hover { background: transparent; color: var(--co-fg-2); }\n.osp-overlay .co-pop-btn[data-away] { position: relative; }\n.osp-overlay .co-pop-btn[data-away]::after {\n  content: \"\";\n  position: absolute;\n  top: 4px;\n  right: 4px;\n  width: 4px;\n  height: 4px;\n  border-radius: 50%;\n  background: var(--co-pin);\n}\n.osp-overlay .co-pop-btn:disabled::after { display: none; }\n\n.osp-overlay .co-pop-threads {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  padding: 12px 0;\n}\n.osp-overlay .co-pop-sel + .co-pop-threads { padding-top: 10px; }\n.osp-overlay .co-pop-row {\n  position: relative;\n  display: flex;\n  align-items: flex-start;\n  gap: 10px;\n  padding: 0 16px;\n  min-width: 0;\n}\n.osp-overlay .co-avatar {\n  flex: none;\n  width: 24px;\n  height: 24px;\n  border-radius: 999px;\n  background: var(--co-bg-2);\n  border: 1px solid var(--co-line);\n  color: var(--co-fg-2);\n  font-size: 11px;\n  font-weight: 650;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  overflow: hidden;\n}\n.osp-overlay .co-pop-wrap { display: flex; flex-direction: column; flex: 1; min-width: 0; }\n.osp-overlay .co-pop-name {\n  display: flex;\n  align-items: baseline;\n  gap: 6px;\n  min-width: 0;\n}\n.osp-overlay .co-pop-name strong {\n  font-weight: 550;\n  font-size: 13px;\n  line-height: 24px;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  min-width: 0;\n}\n.osp-overlay .co-pop-body { line-height: 21px; white-space: pre-wrap; word-break: break-word; }\n\n.osp-overlay .co-pop-note {\n  display: flex;\n  flex-direction: column;\n  gap: 5px;\n  margin: 0 16px 12px;\n  padding: 9px 10px;\n  border-radius: var(--co-r-2);\n  background: var(--co-bg-2);\n}\n\n.osp-overlay .co-resolved-row {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  padding: 9px 16px;\n  border-top: 1px solid var(--co-line);\n  color: var(--co-fg-2);\n  font-size: 12px;\n}\n.osp-overlay .co-resolved-row > span:first-child {\n  flex: none;\n  width: 24px;\n  height: 24px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  color: var(--co-done);\n}\n\n/*\n * Why a filing did not happen, under the comment it was attempted on.\n *\n * Built like the resolved row it sits beside, because the two say the same\n * kind of thing: not what the comment is, but what has become of it. Where\n * a comment *did* go is the foot's own button now -- see co-act[data-filed]\n * below -- so this row is only ever a refusal.\n */\n.osp-overlay .co-filed {\n  display: flex;\n  align-items: baseline;\n  flex-wrap: wrap;\n  gap: 6px;\n  padding: 9px 16px;\n  border-top: 1px solid var(--co-line);\n  color: var(--co-fg-2);\n  font-size: 12px;\n}\n.osp-overlay .co-filed .co-warn { flex-basis: 100%; }\n/* A comment still being posted to GitHub, and the thread that lives there. */\n.osp-overlay .co-pin[data-pending] { opacity: 0.55; }\n.osp-overlay .co-shared-note {\n  flex-direction: row;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n}\n/* A comment inside something shut, and the tap that would open it again. */\n.osp-overlay .co-shut {\n  flex-direction: row;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n}\n.osp-overlay .co-reopen {\n  flex: none;\n  padding: 4px 10px;\n  border: 1px solid var(--co-line);\n  border-radius: var(--co-r-2);\n  background: var(--co-bg);\n  color: var(--co-fg);\n  font: inherit;\n  font-size: 12px;\n  font-weight: 550;\n  cursor: pointer;\n}\n.osp-overlay .co-reopen:hover { border-color: var(--co-fg-2); }\n/*\n * A link that leaves the page, drawn in the ink wherever it appears.\n *\n * The colour was dropped from here when the filed-issue button took it over\n * through `co-act[data-filed]`, which left the one other user of this class\n * -- the address an export tells a reviewer to send the file to -- wearing\n * the browser's default blue and underline inside an overlay that has\n * neither anywhere else.\n */\n.osp-overlay .co-ext {\n  color: var(--co-ink);\n  font-weight: 550;\n  text-decoration: none;\n}\n/* The underline is for a link sitting in a sentence. The filed-issue button\n   wears this class too and has a stroke of its own on all four sides, which\n   a bottom border of its own would fight. */\n.osp-overlay .co-ext:not(.co-act) { border-bottom: 1px solid transparent; }\n.osp-overlay .co-ext:not(.co-act):hover { border-bottom-color: currentColor; }\n\n/*\n * The foot: what can be done about this comment, as words.\n *\n * Resolve and the overflow used to be icons in the title bar, beside the\n * close, where the one button that ends a comment's life looked exactly\n * like the one that dismisses the card. Down here they are a labelled\n * primary and a quiet overflow, which is the ordinary shape of a dialog and\n * takes no learning.\n */\n.osp-overlay .co-pop-foot {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 10px 14px;\n  border-top: 1px solid var(--co-line);\n}\n/*\n * The overflow is pinned to the far end and never shrinks.\n *\n * It holds Edit and Delete, which are the only way to either, so it going\n * missing is worse than any label in here going short. The foot does not\n * wrap -- two rows of buttons under a card this size reads as two separate\n * questions -- so a label that cannot fit is ellipsized instead, and this\n * button keeps its 26px whatever the rest comes to.\n */\n.osp-overlay .co-pop-foot .co-pop-btn { flex: none; margin-left: auto; }\n.osp-overlay .co-act {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  flex: 0 1 auto;\n  min-width: 0;\n  padding: 7px 14px;\n  border: 1px solid var(--co-line);\n  border-radius: var(--co-r-2);\n  background: var(--co-bg);\n  color: var(--co-fg);\n  font-size: 12px;\n  font-weight: 550;\n  text-decoration: none;\n  transition: border-color 0.14s, background 0.14s, filter 0.14s;\n}\n.osp-overlay .co-act:hover { border-color: var(--co-fg-3); }\n/* The icon stays; the word gives way. A button whose label is cut short\n   still says which button it is, where one pushed off the card says\n   nothing at all. */\n.osp-overlay .co-act svg { flex: none; }\n.osp-overlay .co-act span {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n/* The primary keeps its label whole. Its three wordings are known and\n   short; what has to give way is the issue key beside it, which is as long\n   as somebody's repository happens to be. */\n.osp-overlay .co-act[data-primary] {\n  flex: none;\n  background: var(--co-pin);\n  border-color: var(--co-pin);\n  color: #fff;\n}\n.osp-overlay .co-act[data-primary]:hover { filter: brightness(1.06); }\n/*\n * Filed, and saying so in the ink.\n *\n * The action and its result were the same button in two states that looked\n * alike, so whether an issue already existed had to be read off the label.\n * The stroke answers it first, and the ink is the same one the issue key\n * wears everywhere else: this is the one control in the overlay that leaves\n * the page.\n */\n.osp-overlay .co-act[data-filed] {\n  border-color: var(--co-ink);\n  color: var(--co-ink);\n}\n.osp-overlay .co-act[data-filed]:hover {\n  background: var(--co-pin-soft);\n  border-color: var(--co-ink);\n}\n.osp-overlay .co-act[disabled] { opacity: 0.5; cursor: default; }\n.osp-overlay .co-act[disabled]:hover { border-color: var(--co-line); }\n\n.osp-overlay .co-pop-reply {\n  display: flex;\n  align-items: flex-start;\n  gap: 10px;\n  padding: 10px 16px;\n  border-top: 1px solid var(--co-line);\n}\n.osp-overlay .co-pop-reply .co-avatar { margin-top: 2px; }\n.osp-overlay .co-pop-reply .co-input { flex: 1; }\n.osp-overlay .co-pop-reply .co-input textarea { max-height: 120px; }\n\n.osp-overlay .co-pop-menu {\n  position: absolute;\n  padding: 4px;\n  background: var(--co-bg);\n  border: 1px solid var(--co-line);\n  border-radius: var(--co-r-2);\n  box-shadow: var(--co-shadow);\n  white-space: nowrap;\n  animation: co-rise 0.14s var(--co-ease);\n  z-index: 10;\n}\n.osp-overlay .co-pop-menu-item {\n  display: block;\n  width: 100%;\n  padding: 6px 12px;\n  border: 0;\n  border-radius: var(--co-r-1);\n  background: transparent;\n  color: var(--co-fg);\n  font-size: 12px;\n  text-align: left;\n  transition: background 0.12s;\n}\n.osp-overlay .co-pop-menu[data-pri] .co-pop-menu-item {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 6px 14px 6px 10px;\n}\n.osp-overlay .co-pop-menu[data-pri] .co-pop-menu-item .co-pri-mark {\n  color: var(--co-pri-fg);\n}\n.osp-overlay .co-pop-menu[data-pri] .co-pop-menu-item[data-on] {\n  background: var(--co-pri-bg);\n  color: var(--co-pri-fg);\n  font-weight: 550;\n}\n.osp-overlay .co-pop-menu-item:hover { background: var(--co-bg-2); }\n.osp-overlay .co-pop-menu-item[data-danger]:hover { background: var(--co-danger); color: #fff; }\n\n/* --- the draft, and the field it shares with replies ------------------ */\n\n.osp-overlay .co-draft {\n  position: absolute;\n  width: 288px;\n  max-width: calc(100vw - 16px);\n  padding: 10px;\n  pointer-events: auto;\n  background: var(--co-bg);\n  border: 1px solid var(--co-line);\n  border-radius: var(--co-r-3);\n  box-shadow: var(--co-shadow);\n  animation: co-rise 0.16s var(--co-ease);\n  z-index: 2;\n}\n\n/* The words the pin is about, so the comment is written with them in view\n   rather than behind the box being typed into. */\n.osp-overlay .co-draft-quote {\n  margin-bottom: 8px;\n  padding-left: 8px;\n  border-left: 2px solid var(--co-aim-line);\n  color: var(--co-fg-2);\n  font-size: 11px;\n  line-height: 16px;\n  overflow-wrap: break-word;\n  display: -webkit-box;\n  -webkit-line-clamp: 2;\n  line-clamp: 2;\n  -webkit-box-orient: vertical;\n  overflow: hidden;\n}\n\n.osp-overlay .co-draft-foot { display: flex; gap: 4px; margin-top: 8px; }\n/* Three buttons, one of them chosen. Only the chosen one wears its hue: all\n   three coloured at once would be a row of swatches to decode rather than a\n   question with an answer already in it. */\n.osp-overlay .co-pri-opt {\n  padding: 2px 8px;\n  background: transparent;\n  border-color: transparent;\n  color: var(--co-fg-3);\n  cursor: pointer;\n}\n.osp-overlay .co-pri-opt:hover { color: var(--co-pri-fg); border-color: var(--co-pri-line); }\n.osp-overlay .co-pri-opt[data-on] {\n  background: var(--co-pri-bg);\n  border-color: var(--co-pri-line);\n  color: var(--co-pri-fg);\n}\n\n.osp-overlay .co-input {\n  position: relative;\n  min-height: 30px;\n  border-radius: var(--co-r-2);\n  background: var(--co-bg-2);\n  border: 1px solid transparent;\n  transition: border-color 0.14s, background 0.14s;\n}\n.osp-overlay .co-input:focus-within { border-color: var(--co-pin); background: var(--co-bg); }\n.osp-overlay .co-input textarea {\n  display: block;\n  width: 100%;\n  min-height: 28px;\n  max-height: 200px;\n  padding: 4px 34px 4px 9px;\n  border: 0;\n  border-radius: var(--co-r-2);\n  background: transparent;\n  color: var(--co-fg);\n  font: inherit;\n  line-height: 20px;\n  resize: none;\n  outline: none;\n  overflow: hidden;\n}\n.osp-overlay .co-input textarea::placeholder { color: var(--co-fg-3); }\n.osp-overlay .co-input[data-filled] { min-height: 58px; }\n.osp-overlay .co-input[data-filled] textarea { padding-right: 9px; padding-bottom: 30px; }\n\n.osp-overlay .co-send {\n  position: absolute;\n  right: 4px;\n  top: 50%;\n  transform: translateY(-50%);\n  width: 23px;\n  height: 23px;\n  padding: 0;\n  border: 0;\n  border-radius: 50%;\n  background: var(--co-pin);\n  color: #fff;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  transition: background 0.14s, transform 0.14s var(--co-ease);\n}\n.osp-overlay .co-input[data-filled] .co-send { top: auto; bottom: 5px; transform: none; }\n.osp-overlay .co-send:hover:not(:disabled) { background: var(--co-ink); }\n.osp-overlay .co-send:disabled { background: var(--co-line); color: var(--co-fg-3); cursor: default; }\n\n/* --- the modal, for a name and for a confirmation --------------------- */\n\n.osp-overlay .co-scrim {\n  position: fixed;\n  inset: 0;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  pointer-events: auto;\n  background: rgba(10, 12, 15, 0.45);\n  z-index: 3;\n}\n.osp-overlay .co-modal {\n  width: 380px;\n  max-width: calc(100vw - 32px);\n  background: var(--co-bg);\n  border: 1px solid var(--co-line);\n  border-radius: var(--co-r-3);\n  box-shadow: var(--co-shadow);\n  animation: co-rise 0.18s var(--co-ease);\n}\n.osp-overlay .co-modal-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  height: 42px;\n  padding: 0 8px 0 16px;\n  border-bottom: 1px solid var(--co-line);\n}\n.osp-overlay .co-modal-head h3 { font-size: 13px; font-weight: 550; }\n.osp-overlay .co-modal-body { padding: 14px 16px 16px; }\n.osp-overlay .co-modal-body p {\n  margin-bottom: 14px;\n  color: var(--co-fg-2);\n  line-height: 19px;\n}\n/* The part of an answer nobody asked for but is owed anyway: what the\n   import left out, and why the number is smaller than expected. */\n.osp-overlay .co-modal-body .co-modal-note {\n  margin-top: -6px;\n  color: var(--co-fg-3);\n  font-size: 11px;\n  line-height: 17px;\n}\n\n.osp-overlay .co-field {\n  width: 100%;\n  height: 34px;\n  margin-bottom: 12px;\n  padding: 0 10px;\n  border: 1px solid var(--co-line);\n  border-radius: var(--co-r-2);\n  background: var(--co-bg-2);\n  color: var(--co-fg);\n  font: inherit;\n  outline: none;\n  transition: border-color 0.14s, background 0.14s;\n}\n.osp-overlay .co-field::placeholder { color: var(--co-fg-3); }\n.osp-overlay .co-field:focus { border-color: var(--co-pin); background: var(--co-bg); }\n\n.osp-overlay .co-submit {\n  width: 100%;\n  height: 34px;\n  border: 0;\n  border-radius: var(--co-r-2);\n  background: var(--co-pin);\n  color: #fff;\n  font: inherit;\n  font-weight: 550;\n  transition: background 0.14s, opacity 0.14s;\n}\n.osp-overlay .co-submit:hover:not(:disabled) { background: var(--co-ink); }\n.osp-overlay .co-submit:disabled { opacity: 0.45; cursor: not-allowed; }\n/* Deeper and duller than the mark ink, so the one irreversible button in\n   here is never mistaken for the colour that merely means \"open\". */\n.osp-overlay .co-submit[data-danger] { background: var(--co-danger); }\n.osp-overlay .co-submit[data-danger]:hover:not(:disabled) { background: #751509; }\n\n/* --- motion, for people who have asked for less of it ------------------ */\n\n@media (prefers-reduced-motion: reduce) {\n  .osp-overlay *,\n  .osp-overlay *::before,\n  .osp-overlay *::after {\n    animation-duration: 0.01ms !important;\n    animation-iteration-count: 1 !important;\n    transition-duration: 0.01ms !important;\n  }\n}\n";
+var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correction ink. White on it is 4.57:1, so the numerals inside a pin\n     clear AA on the one surface that is never the reviewer's to restyle. */\n  --co-pin: #d4421e;\n  --co-pin-soft: rgba(212, 66, 30, 0.1);\n  --co-ink: #b3351a;\n  --co-done: #6b7076;\n  --co-bg: #ffffff;\n  --co-bg-2: #f2f3f5;\n  --co-fg: #15181c;\n  --co-fg-2: #596069;\n  --co-fg-3: #6e757d;\n  --co-line: #e1e4e8;\n  --co-danger: #8e1d10;\n\n  /* The three priorities, each its own hue.\n     Deliberately none of them the pin's vermilion: that one already means\n     \"open, not yet dealt with\", and a priority wearing it would make a\n     high-priority comment and an unresolved one the same colour. So high is\n     a crimson rather than an orange-red, which is far enough from the number\n     badge beside it in a panel row to be told apart at a glance. Each pill\n     still carries its arrow as well, because a reader who cannot separate\n     the hues has to be able to read the level anyway. */\n  --co-pri-high-fg: #a3123f;\n  --co-pri-high-bg: #fdeaf0;\n  --co-pri-high-line: #f3bdd0;\n  --co-pri-medium-fg: #7a4e00;\n  --co-pri-medium-bg: #fdf2dc;\n  --co-pri-medium-line: #efd9a4;\n  --co-pri-low-fg: #1f5b7a;\n  --co-pri-low-bg: #e6f2f8;\n  --co-pri-low-line: #bbd9e9;\n\n  /* The outline over the block the cursor is on. Quieter than the mark: it\n     follows the pointer, and anything at full strength that moves with the\n     pointer is a flicker rather than a hint. */\n  --co-aim-line: rgba(212, 66, 30, 0.5);\n\n  --co-r-1: 6px;\n  --co-r-2: 8px;\n  --co-r-3: 12px;\n\n  --co-shadow:\n    0 1px 2px rgba(16, 18, 22, 0.06),\n    0 8px 24px -6px rgba(16, 18, 22, 0.18);\n  --co-shadow-pin:\n    drop-shadow(0 1px 1px rgba(0, 0, 0, 0.18))\n    drop-shadow(0 3px 6px rgba(0, 0, 0, 0.16));\n\n  /* Exponential ease-out: everything starts at speed and settles, which is\n     what makes a 180ms transition read as instant rather than as animation. */\n  --co-ease: cubic-bezier(0.22, 1, 0.36, 1);\n\n  font: 13px/20px Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif;\n  color: var(--co-fg);\n}\n\n.osp-overlay[data-theme=\"dark\"] {\n  --co-pin-soft: rgba(212, 66, 30, 0.18);\n  --co-ink: #f2603a;\n  --co-done: #7d858e;\n  --co-bg: #16181c;\n  --co-bg-2: #1e2126;\n  --co-fg: #e6e9ed;\n  --co-fg-2: #9ba3ac;\n  --co-fg-3: #7d858e;\n  --co-line: #2e333a;\n  --co-aim-line: rgba(242, 96, 58, 0.55);\n  /* The same three hues lightened for ink on a dark ground, over a wash of\n     themselves rather than a solid: a saturated chip at this size glows on\n     a dark panel, where the light theme's does not. */\n  --co-pri-high-fg: #ff9ab8;\n  --co-pri-high-bg: rgba(224, 37, 94, 0.16);\n  --co-pri-high-line: rgba(224, 37, 94, 0.42);\n  --co-pri-medium-fg: #f2c468;\n  --co-pri-medium-bg: rgba(201, 146, 24, 0.16);\n  --co-pri-medium-line: rgba(201, 146, 24, 0.42);\n  --co-pri-low-fg: #8cc8e8;\n  --co-pri-low-bg: rgba(56, 150, 200, 0.18);\n  --co-pri-low-line: rgba(56, 150, 200, 0.45);\n  --co-shadow:\n    0 1px 2px rgba(0, 0, 0, 0.5),\n    0 12px 32px -8px rgba(0, 0, 0, 0.6);\n}\n\n.osp-overlay * { box-sizing: border-box; margin: 0; padding: 0; }\n.osp-overlay [hidden] { display: none !important; }\n.osp-overlay button { font: inherit; cursor: pointer; }\n.osp-overlay svg { flex: none; display: block; }\n\n/* Numbers that sit in a fixed box have to be one width, or a pin reading 1\n   and a pin reading 11 are optically off-centre from each other. */\n.osp-overlay .co-num,\n.osp-overlay .co-time,\n.osp-overlay .co-pin span,\n.osp-overlay .co-pop-pos,\n.osp-overlay .co-filter b { font-variant-numeric: tabular-nums; }\n\n/* --- the surfaces the browser draws ---------------------------------- */\n\n/*\n * Selection, caret, focus ring and scrollbar all ship with defaults that\n * belong to no design system, and inside a shadow root they are ours to\n * set. Leaving them is the difference between a thing that was built and a\n * thing that was assembled.\n */\n.osp-overlay ::selection { background: var(--co-pin-soft); color: var(--co-fg); }\n.osp-overlay textarea,\n.osp-overlay input { caret-color: var(--co-pin); }\n\n.osp-overlay :focus-visible {\n  outline: 2px solid var(--co-pin);\n  outline-offset: 2px;\n}\n.osp-overlay textarea:focus-visible,\n.osp-overlay .co-field:focus-visible { outline: none; }\n\n.osp-overlay .co-list,\n.osp-overlay .co-pop {\n  scrollbar-width: thin;\n  scrollbar-color: var(--co-line) transparent;\n}\n.osp-overlay .co-list::-webkit-scrollbar,\n.osp-overlay .co-pop::-webkit-scrollbar { width: 10px; }\n.osp-overlay .co-list::-webkit-scrollbar-track,\n.osp-overlay .co-pop::-webkit-scrollbar-track { background: transparent; }\n.osp-overlay .co-list::-webkit-scrollbar-thumb,\n.osp-overlay .co-pop::-webkit-scrollbar-thumb {\n  background: var(--co-line);\n  border: 3px solid transparent;\n  background-clip: content-box;\n  border-radius: 999px;\n}\n.osp-overlay .co-list::-webkit-scrollbar-thumb:hover,\n.osp-overlay .co-pop::-webkit-scrollbar-thumb:hover { background: var(--co-fg-3); background-clip: content-box; }\n\n/* --- the notch -------------------------------------------------------- */\n\n.osp-overlay .co-notch {\n  position: fixed;\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  padding: 4px;\n  pointer-events: auto;\n  background: var(--co-bg);\n  border: 1px solid var(--co-line);\n  border-radius: 24px;\n  box-shadow: var(--co-shadow);\n  z-index: 1;\n  /* Picked up by the bar itself; its buttons keep their own cursor. */\n  cursor: grab;\n  touch-action: none;\n  user-select: none;\n}\n\n/* The six docks, each a fixed inset from the window's edges. A centred dock\n   stays in the middle of the window whether the panel is open or not; a\n   reader who wants it elsewhere drags it. */\n.osp-overlay .co-notch[data-dock^=\"bottom\"] { bottom: 24px; }\n.osp-overlay .co-notch[data-dock^=\"top\"] { top: 24px; }\n.osp-overlay .co-notch[data-dock$=\"-left\"] { left: 24px; }\n.osp-overlay .co-notch[data-dock$=\"-right\"] { right: 24px; }\n.osp-overlay .co-notch[data-dock=\"top\"],\n.osp-overlay .co-notch[data-dock=\"bottom\"] {\n  left: 50%;\n  transform: translateX(-50%);\n}\n.osp-overlay .co-notch[data-dragging] { cursor: grabbing; }\n.osp-overlay .co-notch[data-snapping] {\n  transition: left 0.2s var(--co-ease), top 0.2s var(--co-ease);\n}\n.osp-overlay .co-notch button { cursor: pointer; }\n\n.osp-overlay .co-notch-btn {\n  width: 32px;\n  height: 32px;\n  border: 0;\n  border-radius: 50%;\n  background: transparent;\n  color: var(--co-fg-2);\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  transition: background 0.15s, color 0.15s;\n}\n.osp-overlay .co-notch-btn:hover { background: var(--co-bg-2); color: var(--co-fg); }\n.osp-overlay .co-notch-btn[data-open] { background: var(--co-bg-2); color: var(--co-fg); }\n\n.osp-overlay .co-notch-div { width: 1px; height: 20px; background: var(--co-line); }\n\n/* The three modes, as one control with a chip that slides between them --\n   which is what makes them read as a choice of one rather than three\n   independent toggles. */\n.osp-overlay .co-modes {\n  position: relative;\n  display: flex;\n  padding: 2px;\n  border: 1px solid var(--co-line);\n  border-radius: 16px;\n  background: var(--co-bg-2);\n}\n.osp-overlay .co-mode-slider {\n  position: absolute;\n  top: 2px;\n  left: 2px;\n  width: calc(33.333% - 2px);\n  height: calc(100% - 4px);\n  background: var(--co-pin);\n  border-radius: 14px;\n  transition: transform 0.22s var(--co-ease);\n  pointer-events: none;\n}\n.osp-overlay .co-mode-slider[data-at=\"1\"] { transform: translateX(100%); }\n.osp-overlay .co-mode-slider[data-at=\"2\"] { transform: translateX(200%); }\n/* Two stops, on a published build where commenting is off. The chip is\n   sized from the number of modes rather than assuming three, or it would\n   cover a third of a control with two buttons in it. */\n.osp-overlay .co-modes[data-modes=\"2\"] .co-mode-slider { width: calc(50% - 2px); }\n/* Four, in a local preview of an as-is page, where Edit joins them. */\n.osp-overlay .co-mode-slider[data-at=\"3\"] { transform: translateX(300%); }\n.osp-overlay .co-modes[data-modes=\"4\"] .co-mode-slider { width: calc(25% - 1px); }\n\n.osp-overlay .co-mode {\n  position: relative;\n  z-index: 1;\n  padding: 5px 10px;\n  border: 0;\n  border-radius: 14px;\n  background: transparent;\n  color: var(--co-fg-2);\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  transition: color 0.2s;\n}\n.osp-overlay .co-mode[data-active] { color: #fff; }\n/* The open-comment count on the review button. Sits over the button's top\n   right corner, outside the chip, so it reads the same whichever mode is on. */\n.osp-overlay .co-mode-badge {\n  position: absolute;\n  top: -7px;\n  right: -5px;\n  min-width: 16px;\n  height: 16px;\n  padding: 0 4px;\n  box-sizing: border-box;\n  border-radius: 8px;\n  background: var(--co-pin);\n  border: 1.5px solid var(--co-bg);\n  color: #fff;\n  font-size: 10px;\n  font-weight: 600;\n  line-height: 13px;\n  text-align: center;\n  pointer-events: none;\n  font-variant-numeric: tabular-nums;\n}\n.osp-overlay .co-mode-badge[hidden] { display: none; }\n.osp-overlay .co-mode[data-active] .co-mode-badge { background: var(--co-fg); }\n.osp-overlay .co-mode:not([data-active]):hover { background: var(--co-bg); color: var(--co-fg); }\n\n/* --- the notch menu --------------------------------------------------- */\n\n.osp-overlay .co-menu {\n  position: absolute;\n  bottom: calc(100% + 8px);\n  left: 0;\n  min-width: 190px;\n  padding: 4px;\n  background: var(--co-bg);\n  border: 1px solid var(--co-line);\n  border-radius: var(--co-r-3);\n  box-shadow: var(--co-shadow);\n  animation: co-rise 0.16s var(--co-ease);\n  z-index: 1;\n}\n/* A notch docked at the top opens its menu downwards, and one docked at the\n   right lines the menu up with its right edge, so it stays on screen. */\n.osp-overlay .co-notch[data-dock^=\"top\"] .co-menu { bottom: auto; top: calc(100% + 8px); }\n.osp-overlay .co-notch[data-dock$=\"-right\"] .co-menu { left: auto; right: 0; }\n.osp-overlay .co-menu-item {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  width: 100%;\n  padding: 7px 10px;\n  border: 0;\n  border-radius: var(--co-r-2);\n  background: transparent;\n  color: var(--co-fg);\n  white-space: nowrap;\n  text-align: left;\n  transition: background 0.15s;\n}\n.osp-overlay .co-menu-item svg { color: var(--co-fg-2); }\n.osp-overlay .co-menu-item:hover { background: var(--co-bg-2); }\n.osp-overlay .co-menu-item:hover svg { color: var(--co-fg); }\n/* Offered but not available, rather than missing: a row that disappears\n   when there is nothing to export leaves the reviewer wondering whether\n   exporting is a thing this does at all. */\n.osp-overlay .co-menu-item[disabled] { color: var(--co-fg-3); cursor: default; }\n.osp-overlay .co-menu-item[disabled] svg { opacity: 0.5; }\n.osp-overlay .co-menu-item[disabled]:hover { background: transparent; }\n.osp-overlay .co-menu-item[disabled]:hover svg { color: var(--co-fg-2); }\n.osp-overlay .co-menu-rule { height: 1px; margin: 4px 0; background: var(--co-line); }\n.osp-overlay .co-menu-key {\n  margin-left: auto;\n  padding-left: 16px;\n  color: var(--co-fg-3);\n  font-size: 11px;\n}\n\n/* --- pins ------------------------------------------------------------- */\n\n/* The container sits at the document origin, so a pin's coordinates are\n   document coordinates and scrolling moves nothing. */\n.osp-overlay .co-pins { position: absolute; top: 0; left: 0; }\n\n/*\n * The mark. A disc on a stem whose tip is the point that was clicked, drawn\n * with a ring in the overlay's own ground so it separates from whatever the\n * reviewer's page put underneath it -- body text, a photograph, a dark\n * callout. A pin that needs the page to be a particular colour to be\n * readable is a pin that fails on the page it was most needed.\n */\n.osp-overlay .co-pin {\n  position: absolute;\n  width: 32px;\n  height: 32px;\n  padding: 0;\n  border: 0;\n  background: transparent;\n  pointer-events: auto;\n  /* The sharp corner is at (5, 27) inside the box, so this puts that corner\n     -- not the box, and not the tag's middle -- on the point that was\n     clicked, and growing from the same origin drops it onto the point. */\n  transform: translate(-5px, -27px);\n  transform-origin: 5px 27px;\n  filter: var(--co-shadow-pin);\n  transition: filter 0.18s var(--co-ease);\n  -webkit-user-select: none;\n  user-select: none;\n}\n.osp-overlay .co-pin svg { position: absolute; inset: 0; width: 100%; height: 100%; }\n/* The ring that holds the mark off the reviewer's own content. It lives\n   here rather than on the element so it follows the theme. */\n.osp-overlay .co-pin svg path { stroke: var(--co-bg); }\n.osp-overlay .co-pin span {\n  position: absolute;\n  left: 5px;\n  top: 3px;\n  width: 24px;\n  height: 24px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  color: #fff;\n  font-size: 12px;\n  font-weight: 650;\n  line-height: 1;\n  letter-spacing: -0.01em;\n  pointer-events: none;\n}\n.osp-overlay .co-pin:hover {\n  filter:\n    drop-shadow(0 1px 1px rgba(0, 0, 0, 0.2))\n    drop-shadow(0 6px 12px rgba(0, 0, 0, 0.22));\n}\n.osp-overlay .co-pin[data-selected] { z-index: 2; }\n.osp-overlay .co-pin:focus-visible { outline-offset: 1px; border-radius: 999px; }\n\n/* The mark being written, before it is a comment. */\n.osp-overlay .co-ghost { pointer-events: none; animation: co-pin-drop 0.24s var(--co-ease); }\n\n@keyframes co-pin-drop {\n  from { transform: translate(-5px, -33px) scale(0.4); opacity: 0; }\n  to { transform: translate(-5px, -27px) scale(1); opacity: 1; }\n}\n\n@keyframes co-rise {\n  from { opacity: 0; transform: translateY(4px); }\n  to { opacity: 1; transform: translateY(0); }\n}\n\n/* --- the block under the cursor --------------------------------------- */\n\n/*\n * Which block a click would mark. It sits at the document origin like the\n * pins, so it travels with the text and needs no scroll handler, and it is\n * drawn in here rather than on the page's own element so that nothing about\n * the article being reviewed is changed by looking at it.\n *\n * The transition is on the box itself, so moving between two paragraphs\n * glides rather than cuts -- which is what makes it read as one pointer\n * rather than as two separate highlights appearing.\n */\n.osp-overlay .co-aim {\n  position: absolute;\n  pointer-events: none;\n  border-radius: 5px;\n  background: var(--co-pin-soft);\n  box-shadow: inset 0 0 0 1.5px var(--co-aim-line);\n  transition:\n    left 0.12s var(--co-ease),\n    top 0.12s var(--co-ease),\n    width 0.12s var(--co-ease),\n    height 0.12s var(--co-ease),\n    box-shadow 0.12s var(--co-ease);\n}\n/* Chosen, not hovered. Firmer, because the decision has been made and the\n   outline now says what the comment being written is about. */\n.osp-overlay .co-aim[data-locked] {\n  box-shadow: inset 0 0 0 2px var(--co-pin);\n}\n\n/* --- the capture layer ------------------------------------------------ */\n\n/* Comment mode takes every click so that dropping a pin on a link does not\n   also follow the link. The cursor carries the mode, so there is never a\n   question of which one you are in. */\n.osp-overlay .co-capture {\n  position: fixed;\n  inset: 0;\n  pointer-events: auto;\n  cursor: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 32 32'%3E%3Cpath d='M13 3 L21 3 A8 8 0 0 1 29 11 L29 19 A8 8 0 0 1 21 27 L5 27 L5 11 A8 8 0 0 1 13 3 Z' fill='%23d4421e' stroke='%23ffffff' stroke-width='5' stroke-linejoin='round' paint-order='stroke'/%3E%3Cpath d='M17 10v10M12 15h10' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E\") 4 25, crosshair;\n}\n\n/* --- the side panel --------------------------------------------------- */\n\n.osp-overlay .co-panel {\n  position: fixed;\n  top: 8px;\n  height: calc(100vh - 16px);\n  width: 320px;\n  display: flex;\n  flex-direction: column;\n  overflow: hidden;\n  pointer-events: auto;\n  background: var(--co-bg);\n  border: 1px solid var(--co-line);\n  border-radius: var(--co-r-3);\n  box-shadow: var(--co-shadow);\n  font-size: 11px;\n  z-index: 1;\n}\n.osp-overlay .co-panel[data-side=\"right\"] {\n  right: 8px;\n  animation: co-slide-right 0.2s var(--co-ease);\n}\n.osp-overlay .co-panel[data-side=\"left\"] {\n  left: 8px;\n  animation: co-slide-left 0.2s var(--co-ease);\n}\n\n@keyframes co-slide-right {\n  from { opacity: 0; transform: translateX(12px); }\n  to { opacity: 1; transform: translateX(0); }\n}\n@keyframes co-slide-left {\n  from { opacity: 0; transform: translateX(-12px); }\n  to { opacity: 1; transform: translateX(0); }\n}\n\n/* Edit mode's inspector in the same shell: the review list's parts step aside. */\n.osp-overlay .co-edit-slot { display: none; }\n.osp-overlay .co-panel[data-content=\"edit\"] .co-edit-slot { display: flex; flex-direction: column; flex: 1; min-height: 0; }\n.osp-overlay .co-panel[data-content=\"edit\"] > .co-panel-head,\n.osp-overlay .co-panel[data-content=\"edit\"] > .co-controls,\n.osp-overlay .co-panel[data-content=\"edit\"] > .co-list { display: none; }\n\n.osp-overlay .co-resizer {\n  position: absolute;\n  top: 0;\n  bottom: 0;\n  width: 6px;\n  cursor: ew-resize;\n  background: transparent;\n  transition: background 0.1s;\n  z-index: 2;\n}\n.osp-overlay .co-panel[data-side=\"right\"] .co-resizer { left: 0; }\n.osp-overlay .co-panel[data-side=\"left\"] .co-resizer { right: 0; }\n.osp-overlay .co-resizer:hover,\n.osp-overlay .co-resizer[data-dragging] { background: var(--co-pin); opacity: 0.3; }\n\n/*\n * The head says how much work is left, not what the panel is called.\n *\n * It was a centred title reading \"Review comments\", which is a label for a\n * thing already on screen: by the time it can be read the reviewer has\n * opened the panel and knows what it is. The one question a review panel is\n * asked first is how much is still open, and the second is how old the\n * newest mark is, so those are the two lines, left-aligned and read as a\n * sentence rather than centred as a caption.\n *\n * The two buttons are taken out of the flow. Left in the row they shortened\n * every line beneath them, which clipped the end off the meta line; pinned\n * to the corner they shorten the first line only.\n */\n.osp-overlay .co-panel-head {\n  position: relative;\n  flex: none;\n  padding: 11px 8px 10px 16px;\n  border-bottom: 1px solid var(--co-line);\n}\n.osp-overlay .co-panel-tally {\n  padding-right: 56px;\n  color: var(--co-fg);\n  font-size: 14px;\n  font-weight: 600;\n  line-height: 18px;\n  letter-spacing: -0.01em;\n}\n.osp-overlay .co-panel-meta {\n  margin-top: 2px;\n  color: var(--co-fg-3);\n  font-size: 11px;\n  line-height: 15px;\n}\n.osp-overlay .co-panel-acts {\n  position: absolute;\n  top: 8px;\n  right: 8px;\n  display: flex;\n  gap: 2px;\n}\n\n.osp-overlay .co-icon-btn {\n  width: 24px;\n  height: 24px;\n  flex: none;\n  border: 0;\n  border-radius: var(--co-r-1);\n  background: transparent;\n  color: var(--co-fg-2);\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  transition: background 0.12s, color 0.12s;\n}\n.osp-overlay .co-icon-btn:hover { background: var(--co-bg-2); color: var(--co-fg); }\n\n/* The filter and the order on one line. With a two-line head above it,\n   a filter row and an order row of their own made three bands of chrome\n   before the first comment.\n\n   The margin underneath is the list's breathing space, held here rather\n   than as padding on the list itself: see co-list for why a scroll\n   container's top padding is a strip a sticky heading cannot cover. */\n.osp-overlay .co-controls {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex: none;\n  margin: 8px 8px 7px;\n}\n\n.osp-overlay .co-filters {\n  position: relative;\n  display: flex;\n  flex: 1;\n  min-width: 0;\n  padding: 2px;\n  border: 1px solid var(--co-line);\n  border-radius: 14px;\n  background: var(--co-bg-2);\n}\n.osp-overlay .co-filter-slider {\n  position: absolute;\n  top: 2px;\n  left: 2px;\n  width: calc(33.333% - 2px);\n  height: calc(100% - 4px);\n  background: var(--co-pin);\n  border-radius: 12px;\n  transition: transform 0.22s var(--co-ease);\n  pointer-events: none;\n}\n.osp-overlay .co-filter-slider[data-at=\"1\"] { transform: translateX(100%); }\n.osp-overlay .co-filter-slider[data-at=\"2\"] { transform: translateX(200%); }\n.osp-overlay .co-filter {\n  position: relative;\n  z-index: 1;\n  flex: 1;\n  padding: 4px 0;\n  border: 0;\n  border-radius: 12px;\n  background: transparent;\n  color: var(--co-fg-2);\n  font-size: 11px;\n  line-height: 16px;\n  text-align: center;\n  transition: color 0.15s;\n}\n/* The count rides inside the label, so the scope of a filter is readable\n   before it is chosen rather than after. */\n.osp-overlay .co-filter b { font-weight: 550; opacity: 0.75; }\n.osp-overlay .co-filter[data-active] { color: #fff; }\n.osp-overlay .co-filter[data-active] b { opacity: 0.85; }\n.osp-overlay .co-filter:not([data-active]):hover { color: var(--co-fg); }\n\n/*\n * The order the list is in: one chip on the end of the filter row.\n *\n * It has been three things. A small grey word right-aligned in a row of its\n * own, naming the order it would switch *to* -- unseen as a control, and\n * backwards once seen. Then a labelled pair built like the filter row, which\n * fixed both but cost a whole band of chrome, and once the head above it\n * grew to two lines that was three layers before the first comment.\n *\n * So: a chip, on the line the filters already own. It names the order in\n * force rather than the one it would switch to, and the arrows carry the\n * toggle. A bordered chip at the pill's own height reads as a control where\n * a bare word in an empty row did not, which was the original complaint.\n */\n.osp-overlay .co-sort {\n  display: flex;\n  align-items: center;\n  gap: 5px;\n  flex: none;\n  padding: 4px 9px;\n  border: 1px solid var(--co-line);\n  border-radius: 14px;\n  background: var(--co-bg-2);\n  color: var(--co-fg-2);\n  font-size: 11px;\n  line-height: 16px;\n  white-space: nowrap;\n  transition: color 0.14s, border-color 0.14s;\n}\n.osp-overlay .co-sort:hover { color: var(--co-fg); border-color: var(--co-fg-3); }\n.osp-overlay .co-sort svg { opacity: 0.7; }\n\n/*\n * No padding at the top, deliberately.\n *\n * A sticky child is held inside the scroll container's *content* box, not\n * its padding box -- so with `padding-top: 4px` here, a heading asking for\n * `top: 0` came to rest 4px down, and rows scrolled past in the strip of\n * bare panel above it. The breathing space the padding gave the first\n * element belongs above the scroll container instead, as a margin under the\n * controls -- space nothing can scroll through, rather than space the list\n * owns and a stuck heading cannot cover.\n */\n.osp-overlay .co-list { flex: 1; overflow-y: auto; padding: 0 0 8px; }\n\n/*\n * The page a run of rows belongs to.\n *\n * Sticky, because the list is now long enough to scroll past the heading\n * that says which page the rows under the cursor are about -- which is the\n * one fact a grouped list must never make the reader scroll back for. The\n * page being read is named \"This page\" rather than by its filename: it is\n * the group that needs no identifying, and saying so is shorter than\n * saying which.\n */\n.osp-overlay .co-group {\n  position: sticky;\n  top: 0;\n  z-index: 1;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 10px 16px 4px;\n  background: var(--co-bg);\n  color: var(--co-fg-3);\n  font-size: 10px;\n  font-weight: 550;\n  letter-spacing: 0.06em;\n  text-transform: uppercase;\n}\n.osp-overlay .co-group[data-here] { color: var(--co-fg-2); }\n.osp-overlay .co-group-name {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.osp-overlay .co-group-count {\n  flex: none;\n  font-variant-numeric: tabular-nums;\n  letter-spacing: 0;\n}\n/* The kind, as a glyph in front of the name: a file for a note, a window for\n   a page that was published as it was found. Dimmer than the name, which is\n   the part being read. */\n.osp-overlay .co-group svg { opacity: 0.7; }\n\n.osp-overlay .co-row { display: block; padding: 2px 8px; cursor: pointer; }\n/* A row for another page is an anchor, so it arrives wearing the browser's\n   link colour and underline. */\n.osp-overlay a.co-row { color: inherit; text-decoration: none; }\n.osp-overlay .co-row-card {\n  display: flex;\n  align-items: flex-start;\n  gap: 10px;\n  padding: 8px;\n  border-radius: var(--co-r-2);\n  transition: background 0.12s;\n}\n.osp-overlay .co-row:hover .co-row-card { background: var(--co-bg-2); }\n.osp-overlay .co-row[data-selected] .co-row-card { background: var(--co-pin-soft); }\n.osp-overlay .co-row[data-resolved] .co-row-name strong {\n  color: var(--co-fg-2);\n  font-weight: 450;\n}\n.osp-overlay .co-row[data-resolved] .co-row-text { color: var(--co-fg-3); }\n\n.osp-overlay .co-num {\n  flex: none;\n  width: 22px;\n  height: 22px;\n  border-radius: 999px;\n  background: var(--co-pin);\n  color: #fff;\n  font-size: 11px;\n  font-weight: 650;\n  line-height: 1;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\n.osp-overlay .co-row[data-resolved] .co-num,\n.osp-overlay .co-row[data-orphan] .co-num { background: var(--co-done); }\n\n.osp-overlay .co-row-body { flex: 1; min-width: 0; }\n.osp-overlay .co-row-name {\n  display: flex;\n  align-items: baseline;\n  gap: 6px;\n  min-width: 0;\n}\n.osp-overlay .co-row-name strong {\n  font-weight: 550;\n  font-size: 13px;\n  line-height: 22px;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  min-width: 0;\n}\n/*\n * The pill on a comment no person typed. Deliberately not coloured: it is a\n * fact about where a comment came from, not a judgement about it, and the\n * one hue in here is spoken for.\n */\n.osp-overlay .co-tag {\n  flex: none;\n  padding: 1px 6px;\n  border: 1px solid var(--co-line);\n  border-radius: 999px;\n  background: var(--co-bg-2);\n  color: var(--co-fg-2);\n  font-size: 10px;\n  font-weight: 550;\n  line-height: 14px;\n  letter-spacing: 0.04em;\n  text-transform: uppercase;\n}\n\n/*\n * The same pill carrying an issue number instead of a word, so it keeps the\n * number's own casing and is drawn in the ink: it is the one thing in a row\n * that leads somewhere off the page.\n */\n.osp-overlay a.co-tag[data-ext] {\n  color: var(--co-ink);\n  text-transform: none;\n  letter-spacing: 0;\n  text-decoration: none;\n}\n.osp-overlay a.co-tag[data-ext]:hover { border-color: var(--co-ink); }\n\n.osp-overlay .co-time { flex: none; white-space: nowrap; color: var(--co-fg-2); font-size: 11px; }\n/* In a panel row the time goes to the far edge, so the dates line up in a\n   column of their own instead of sitting wherever the name and the pills\n   happen to end. It is the one thing in a row nobody reads on purpose. */\n.osp-overlay .co-row-name .co-time { margin-left: auto; }\n\n.osp-overlay .co-row-text {\n  margin: 1px 0 0;\n  color: var(--co-fg-2);\n  font-size: 11px;\n  line-height: 16px;\n  display: -webkit-box;\n  -webkit-line-clamp: 3;\n  line-clamp: 3;\n  -webkit-box-orient: vertical;\n  overflow: hidden;\n}\n/*\n * The foot of a row: where the comment went, and what it is about.\n *\n * The priority spent a while down here, against the quote, and the issue\n * pill sat on the top line beside the name. They have swapped. The popup\n * puts the level in its title bar, at the top of the card, and a reviewer\n * moving between the list and the card should find the same fact in the\n * same place in both -- so the level goes up and the issue comes down,\n * where it is also out of the way of the name and the date.\n */\n.osp-overlay .co-row-foot {\n  display: flex;\n  align-items: center;\n  gap: 7px;\n  min-width: 0;\n  margin-top: 5px;\n}\n/* One line here, whatever it is elsewhere: a row is a summary, and three\n   lines of quoted prose in it would bury the comment above them. */\n.osp-overlay .co-row-foot .co-quote {\n  flex: 1;\n  min-width: 0;\n  margin-top: 0;\n  font-style: italic;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.osp-overlay .co-row-meta { margin-top: 4px; color: var(--co-fg-3); font-size: 11px; }\n\n.osp-overlay .co-quote {\n  padding-left: 7px;\n  border-left: 1px solid var(--co-line);\n  color: var(--co-fg-2);\n  font-size: 11px;\n  line-height: 16px;\n  overflow-wrap: break-word;\n}\n.osp-overlay .co-row .co-quote { margin-top: 5px; }\n.osp-overlay .co-warn { color: var(--co-ink); font-size: 11px; line-height: 16px; }\n.osp-overlay .co-row .co-warn { margin-top: 4px; }\n\n.osp-overlay .co-empty {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 10px;\n  padding: 48px 28px;\n  text-align: center;\n  color: var(--co-fg-2);\n}\n.osp-overlay .co-empty svg { color: var(--co-fg-3); opacity: 0.55; }\n.osp-overlay .co-empty-title { color: var(--co-fg); font-size: 13px; font-weight: 550; }\n.osp-overlay .co-empty-text { font-size: 11px; line-height: 17px; max-width: 24ch; }\n\n/*\n * Which page a row is on, when the list is one flat queue and the headings\n * are not there to say it.\n *\n * Above the author rather than beside them: it is where the comment is, not\n * who wrote it, and a row whose first line answers \"where\" reads in the\n * order the question is asked.\n */\n.osp-overlay .co-row-page {\n  display: flex;\n  align-items: center;\n  gap: 5px;\n  margin-bottom: 2px;\n  color: var(--co-fg-3);\n  font-size: 10px;\n  line-height: 14px;\n  min-width: 0;\n}\n.osp-overlay .co-row-page span {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.osp-overlay .co-row-page svg { opacity: 0.8; }\n/*\n * Which screen of an application a comment was left on.\n *\n * Set in the monospace face and boxed, because it is an address rather than\n * a name: \"#/settings\" read in the panel has to be recognisable as the thing\n * in the address bar when the reviewer gets there. It is the one label in a\n * row that is not prose, so it is the one that should not be set like prose.\n */\n.osp-overlay .co-row-screen {\n  flex: none;\n  max-width: 55%;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  padding: 0 4px;\n  border: 1px solid var(--co-line);\n  border-radius: 4px;\n  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\n  font-size: 9px;\n  line-height: 13px;\n  color: var(--co-fg-2);\n}\n\n/* A row that leads to another page rather than opening a pin on this one.\n   Said with the number badge, which is the part that means \"there is a mark\n   over there wearing this\": hollow here, because the mark is not on screen\n   to be pointed at. */\n.osp-overlay .co-row[data-away] .co-num {\n  background: transparent;\n  border: 1px solid var(--co-line);\n  color: var(--co-fg-2);\n}\n.osp-overlay a.co-row[data-away]:hover .co-num { border-color: var(--co-fg-3); color: var(--co-fg); }\n/* A comment with no page recorded against it -- one written into the review\n   file by hand. It is listed, but there is nowhere for it to lead. */\n.osp-overlay div.co-row[data-away] { cursor: default; }\n\n/* --- the comment popup ------------------------------------------------ */\n\n.osp-overlay .co-pop {\n  position: absolute;\n  width: 360px;\n  max-height: 400px;\n  overflow-y: auto;\n  pointer-events: auto;\n  background: var(--co-bg);\n  border: 1px solid var(--co-line);\n  border-radius: var(--co-r-3);\n  box-shadow: var(--co-shadow);\n  color: var(--co-fg);\n  animation: co-rise 0.15s var(--co-ease);\n  z-index: 2;\n}\n\n/*\n * Stepping from one mark to the next, as a move rather than a cut.\n *\n * The arrows swapped the card's contents where it stood, which left a\n * reviewer to work out for themselves that the card was now about\n * something else -- and about words that were often not on screen at all.\n * So the card travels to the next pin while the page scrolls it into view,\n * and its new contents fade up rather than appearing mid-flight. The two\n * movements are the same length, so they read as one.\n *\n * Only while a step is in progress: the attribute is set by the script for\n * the duration and dropped afterwards, so the card still follows a reflow\n * instantly, and still rises into place rather than sliding in when it is\n * opened for the first time.\n */\n.osp-overlay .co-pop[data-gliding] {\n  transition: left 0.34s var(--co-ease), top 0.34s var(--co-ease);\n}\n.osp-overlay .co-pop[data-gliding] > * { animation: co-fade 0.3s var(--co-ease); }\n@keyframes co-fade {\n  from { opacity: 0; }\n  to { opacity: 1; }\n}\n\n/*\n * The title bar: what this is, how much it is asking for, and what can be\n * done to it. Three things, left to right, and the actions pushed to the far\n * edge so the eye has one place to look for a button rather than a row that\n * reflows as a quotation gets longer.\n */\n.osp-overlay .co-pop-head {\n  display: flex;\n  align-items: center;\n  gap: 9px;\n  min-height: 40px;\n  padding: 6px 8px 6px 14px;\n  border-bottom: 1px solid var(--co-line);\n  background: var(--co-bg-2);\n}\n/*\n * Which mark this is, and how many the page has.\n *\n * It said \"Comment\", which the thing it titles is self-evidently already.\n * The number is the pin's own -- comments are numbered by age within a page\n * and so is this -- so the head ties the card to the mark under it and says\n * how far through the page the reviewer is, which is what the arrows beside\n * it are for.\n */\n.osp-overlay .co-pop-pos {\n  flex: none;\n  font-size: 13px;\n  font-weight: 600;\n  letter-spacing: 0.01em;\n}\n.osp-overlay .co-pop-pos span { color: var(--co-fg-3); font-weight: 450; }\n.osp-overlay .co-pop-acts {\n  display: flex;\n  align-items: center;\n  gap: 2px;\n  flex: none;\n  margin-left: auto;\n}\n\n/*\n * Priority as three hues, each carrying its arrow.\n *\n * Three levels read as a scale, and a scale is read fastest by colour, so\n * each level is drawn in its own: crimson, amber, blue. None of them is the\n * pin's vermilion, which already means \"open, not dealt with\" -- see the\n * tokens above for why that boundary is worth keeping. The arrow stays in\n * every pill, because colour alone is not a label: a reader who cannot\n * separate crimson from amber still has to be able to tell high from medium.\n *\n * One rule set serves the pill in the popup, the three buttons in the draft,\n * the rows of the priority menu and the chip in a panel row, so a level is\n * the same colour wherever it appears.\n */\n.osp-overlay .co-pri,\n.osp-overlay .co-pri-opt,\n.osp-overlay .co-row-pri {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  flex: none;\n  padding: 2px 9px;\n  border: 1px solid var(--co-line);\n  border-radius: 999px;\n  background: var(--co-bg-2);\n  color: var(--co-fg-2);\n  font: inherit;\n  font-size: 11px;\n  font-weight: 550;\n  line-height: 15px;\n  transition: background 0.14s, color 0.14s, border-color 0.14s;\n}\n.osp-overlay .co-pri-mark {\n  width: 8px;\n  text-align: center;\n  font-weight: 700;\n}\n\n/* The one place the hue is named, so every pill of a level matches. */\n.osp-overlay [data-level=\"high\"] {\n  --co-pri-fg: var(--co-pri-high-fg);\n  --co-pri-bg: var(--co-pri-high-bg);\n  --co-pri-line: var(--co-pri-high-line);\n}\n.osp-overlay [data-level=\"medium\"] {\n  --co-pri-fg: var(--co-pri-medium-fg);\n  --co-pri-bg: var(--co-pri-medium-bg);\n  --co-pri-line: var(--co-pri-medium-line);\n}\n.osp-overlay [data-level=\"low\"] {\n  --co-pri-fg: var(--co-pri-low-fg);\n  --co-pri-bg: var(--co-pri-low-bg);\n  --co-pri-line: var(--co-pri-low-line);\n}\n\n.osp-overlay .co-pri[data-level],\n.osp-overlay .co-row-pri[data-level] {\n  background: var(--co-pri-bg);\n  border-color: var(--co-pri-line);\n  color: var(--co-pri-fg);\n}\n.osp-overlay .co-pri[data-level]:hover { border-color: var(--co-pri-fg); }\n\n/* A comment on another page is read in the panel rather than against its\n   pin, so the chip is the only thing saying how much it is asking for. It\n   is quieter than the popup's pill -- the row already carries a number, a\n   name and sometimes an issue -- and says the level with its arrow and hue\n   rather than repeating the word. */\n.osp-overlay .co-row-pri {\n  padding: 1px 6px;\n  font-size: 10px;\n  line-height: 14px;\n  letter-spacing: 0.04em;\n  text-transform: uppercase;\n}\n.osp-overlay .co-row[data-resolved] .co-row-pri {\n  background: var(--co-bg-2);\n  border-color: var(--co-line);\n  color: var(--co-fg-3);\n}\n\n/*\n * What the comment is attached to, quoted above it.\n *\n * A band rather than a line of text, so \"this is the page talking\" and \"this\n * is a person talking\" are told apart before either is read.\n */\n.osp-overlay .co-pop-sel {\n  display: flex;\n  align-items: flex-start;\n  margin: 12px 16px 0;\n  padding: 8px 10px;\n  border-left: 2px solid var(--co-pin);\n  border-radius: 0 var(--co-r-1) var(--co-r-1) 0;\n  background: var(--co-pin-soft);\n}\n/* Drained, like the pin, once there is nothing left to do about it. */\n.osp-overlay .co-pop-sel[data-resolved],\n.osp-overlay .co-pop-sel[data-orphan] {\n  border-left-color: var(--co-done);\n  background: var(--co-bg-2);\n}\n.osp-overlay .co-pop-quote {\n  flex: 1;\n  min-width: 0;\n  color: var(--co-fg-2);\n  font-size: 12px;\n  line-height: 17px;\n  font-style: italic;\n  overflow-wrap: break-word;\n  display: -webkit-box;\n  -webkit-line-clamp: 3;\n  line-clamp: 3;\n  -webkit-box-orient: vertical;\n  overflow: hidden;\n}\n.osp-overlay .co-pop-btn {\n  width: 26px;\n  height: 26px;\n  border: 0;\n  border-radius: var(--co-r-1);\n  background: transparent;\n  color: var(--co-fg-2);\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  transition: background 0.12s, color 0.12s;\n}\n.osp-overlay .co-pop-btn:hover { background: var(--co-bg-2); color: var(--co-fg); }\n.osp-overlay .co-pop-btn[data-on] { color: var(--co-pin); }\n\n/*\n * An arrow with nowhere to go, and an arrow that leaves the page.\n *\n * The arrows walk the whole review, so the next mark is often on another\n * page -- a navigation rather than a scroll, which is a bigger thing than\n * the control looks like it does. The title says which page, but a title is\n * read only by somebody who already wondered; the dot is what makes them\n * wonder, and it costs four pixels.\n */\n.osp-overlay .co-pop-btn:disabled { opacity: 0.3; }\n.osp-overlay .co-pop-btn:disabled:hover { background: transparent; color: var(--co-fg-2); }\n.osp-overlay .co-pop-btn[data-away] { position: relative; }\n.osp-overlay .co-pop-btn[data-away]::after {\n  content: \"\";\n  position: absolute;\n  top: 4px;\n  right: 4px;\n  width: 4px;\n  height: 4px;\n  border-radius: 50%;\n  background: var(--co-pin);\n}\n.osp-overlay .co-pop-btn:disabled::after { display: none; }\n\n.osp-overlay .co-pop-threads {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  padding: 12px 0;\n}\n.osp-overlay .co-pop-sel + .co-pop-threads { padding-top: 10px; }\n.osp-overlay .co-pop-row {\n  position: relative;\n  display: flex;\n  align-items: flex-start;\n  gap: 10px;\n  padding: 0 16px;\n  min-width: 0;\n}\n.osp-overlay .co-avatar {\n  flex: none;\n  width: 24px;\n  height: 24px;\n  border-radius: 999px;\n  background: var(--co-bg-2);\n  border: 1px solid var(--co-line);\n  color: var(--co-fg-2);\n  font-size: 11px;\n  font-weight: 650;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  overflow: hidden;\n}\n.osp-overlay .co-pop-wrap { display: flex; flex-direction: column; flex: 1; min-width: 0; }\n.osp-overlay .co-pop-name {\n  display: flex;\n  align-items: baseline;\n  gap: 6px;\n  min-width: 0;\n}\n.osp-overlay .co-pop-name strong {\n  font-weight: 550;\n  font-size: 13px;\n  line-height: 24px;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  min-width: 0;\n}\n.osp-overlay .co-pop-body { line-height: 21px; white-space: pre-wrap; word-break: break-word; }\n\n.osp-overlay .co-pop-note {\n  display: flex;\n  flex-direction: column;\n  gap: 5px;\n  margin: 0 16px 12px;\n  padding: 9px 10px;\n  border-radius: var(--co-r-2);\n  background: var(--co-bg-2);\n}\n\n.osp-overlay .co-resolved-row {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  padding: 9px 16px;\n  border-top: 1px solid var(--co-line);\n  color: var(--co-fg-2);\n  font-size: 12px;\n}\n.osp-overlay .co-resolved-row > span:first-child {\n  flex: none;\n  width: 24px;\n  height: 24px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  color: var(--co-done);\n}\n\n/*\n * Why a filing did not happen, under the comment it was attempted on.\n *\n * Built like the resolved row it sits beside, because the two say the same\n * kind of thing: not what the comment is, but what has become of it. Where\n * a comment *did* go is the foot's own button now -- see co-act[data-filed]\n * below -- so this row is only ever a refusal.\n */\n.osp-overlay .co-filed {\n  display: flex;\n  align-items: baseline;\n  flex-wrap: wrap;\n  gap: 6px;\n  padding: 9px 16px;\n  border-top: 1px solid var(--co-line);\n  color: var(--co-fg-2);\n  font-size: 12px;\n}\n.osp-overlay .co-filed .co-warn { flex-basis: 100%; }\n/* A comment still being posted to GitHub, and the thread that lives there. */\n.osp-overlay .co-pin[data-pending] { opacity: 0.55; }\n.osp-overlay .co-shared-note {\n  flex-direction: row;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n}\n.osp-overlay .co-shared-acts { display: flex; flex: none; gap: 6px; }\n.osp-overlay .co-signin { margin: 8px 12px; }\n/* A comment inside something shut, and the tap that would open it again. */\n.osp-overlay .co-shut {\n  flex-direction: row;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n}\n.osp-overlay .co-reopen {\n  flex: none;\n  padding: 4px 10px;\n  border: 1px solid var(--co-line);\n  border-radius: var(--co-r-2);\n  background: var(--co-bg);\n  color: var(--co-fg);\n  font: inherit;\n  font-size: 12px;\n  font-weight: 550;\n  cursor: pointer;\n}\n.osp-overlay .co-reopen:hover { border-color: var(--co-fg-2); }\n.osp-overlay .co-pop-note > .co-reopen { align-self: flex-start; }\n.osp-overlay .co-shut-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }\n.osp-overlay .co-shut-why { color: var(--co-fg-3); font-size: 11px; line-height: 16px; }\n/*\n * A link that leaves the page, drawn in the ink wherever it appears.\n *\n * The colour was dropped from here when the filed-issue button took it over\n * through `co-act[data-filed]`, which left the one other user of this class\n * -- the address an export tells a reviewer to send the file to -- wearing\n * the browser's default blue and underline inside an overlay that has\n * neither anywhere else.\n */\n.osp-overlay .co-ext {\n  color: var(--co-ink);\n  font-weight: 550;\n  text-decoration: none;\n}\n/* The underline is for a link sitting in a sentence. The filed-issue button\n   wears this class too and has a stroke of its own on all four sides, which\n   a bottom border of its own would fight. */\n.osp-overlay .co-ext:not(.co-act) { border-bottom: 1px solid transparent; }\n.osp-overlay .co-ext:not(.co-act):hover { border-bottom-color: currentColor; }\n\n/*\n * The foot: what can be done about this comment, as words.\n *\n * Resolve and the overflow used to be icons in the title bar, beside the\n * close, where the one button that ends a comment's life looked exactly\n * like the one that dismisses the card. Down here they are a labelled\n * primary and a quiet overflow, which is the ordinary shape of a dialog and\n * takes no learning.\n */\n.osp-overlay .co-pop-foot {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 10px 14px;\n  border-top: 1px solid var(--co-line);\n}\n/*\n * The overflow is pinned to the far end and never shrinks.\n *\n * It holds Edit and Delete, which are the only way to either, so it going\n * missing is worse than any label in here going short. The foot does not\n * wrap -- two rows of buttons under a card this size reads as two separate\n * questions -- so a label that cannot fit is ellipsized instead, and this\n * button keeps its 26px whatever the rest comes to.\n */\n.osp-overlay .co-pop-foot .co-pop-btn { flex: none; margin-left: auto; }\n.osp-overlay .co-act {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  flex: 0 1 auto;\n  min-width: 0;\n  padding: 7px 14px;\n  border: 1px solid var(--co-line);\n  border-radius: var(--co-r-2);\n  background: var(--co-bg);\n  color: var(--co-fg);\n  font-size: 12px;\n  font-weight: 550;\n  text-decoration: none;\n  transition: border-color 0.14s, background 0.14s, filter 0.14s;\n}\n.osp-overlay .co-act:hover { border-color: var(--co-fg-3); }\n/* The icon stays; the word gives way. A button whose label is cut short\n   still says which button it is, where one pushed off the card says\n   nothing at all. */\n.osp-overlay .co-act svg { flex: none; }\n.osp-overlay .co-act span {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n/* The primary keeps its label whole. Its three wordings are known and\n   short; what has to give way is the issue key beside it, which is as long\n   as somebody's repository happens to be. */\n.osp-overlay .co-act[data-primary] {\n  flex: none;\n  background: var(--co-pin);\n  border-color: var(--co-pin);\n  color: #fff;\n}\n.osp-overlay .co-act[data-primary]:hover { filter: brightness(1.06); }\n/*\n * Filed, and saying so in the ink.\n *\n * The action and its result were the same button in two states that looked\n * alike, so whether an issue already existed had to be read off the label.\n * The stroke answers it first, and the ink is the same one the issue key\n * wears everywhere else: this is the one control in the overlay that leaves\n * the page.\n */\n.osp-overlay .co-act[data-filed] {\n  border-color: var(--co-ink);\n  color: var(--co-ink);\n}\n.osp-overlay .co-act[data-filed]:hover {\n  background: var(--co-pin-soft);\n  border-color: var(--co-ink);\n}\n.osp-overlay .co-act[disabled] { opacity: 0.5; cursor: default; }\n.osp-overlay .co-act[disabled]:hover { border-color: var(--co-line); }\n\n.osp-overlay .co-pop-reply {\n  display: flex;\n  align-items: flex-start;\n  gap: 10px;\n  padding: 10px 16px;\n  border-top: 1px solid var(--co-line);\n}\n.osp-overlay .co-pop-reply .co-avatar { margin-top: 2px; }\n.osp-overlay .co-pop-reply .co-input { flex: 1; }\n.osp-overlay .co-pop-reply .co-input textarea { max-height: 120px; }\n\n.osp-overlay .co-pop-menu {\n  position: absolute;\n  padding: 4px;\n  background: var(--co-bg);\n  border: 1px solid var(--co-line);\n  border-radius: var(--co-r-2);\n  box-shadow: var(--co-shadow);\n  white-space: nowrap;\n  animation: co-rise 0.14s var(--co-ease);\n  z-index: 10;\n}\n.osp-overlay .co-pop-menu-item {\n  display: block;\n  width: 100%;\n  padding: 6px 12px;\n  border: 0;\n  border-radius: var(--co-r-1);\n  background: transparent;\n  color: var(--co-fg);\n  font-size: 12px;\n  text-align: left;\n  transition: background 0.12s;\n}\n.osp-overlay .co-pop-menu[data-pri] .co-pop-menu-item {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 6px 14px 6px 10px;\n}\n.osp-overlay .co-pop-menu[data-pri] .co-pop-menu-item .co-pri-mark {\n  color: var(--co-pri-fg);\n}\n.osp-overlay .co-pop-menu[data-pri] .co-pop-menu-item[data-on] {\n  background: var(--co-pri-bg);\n  color: var(--co-pri-fg);\n  font-weight: 550;\n}\n.osp-overlay .co-pop-menu-item:hover { background: var(--co-bg-2); }\n.osp-overlay .co-pop-menu-item[data-danger]:hover { background: var(--co-danger); color: #fff; }\n\n/* --- the draft, and the field it shares with replies ------------------ */\n\n.osp-overlay .co-draft {\n  position: absolute;\n  width: 288px;\n  max-width: calc(100vw - 16px);\n  padding: 10px;\n  pointer-events: auto;\n  background: var(--co-bg);\n  border: 1px solid var(--co-line);\n  border-radius: var(--co-r-3);\n  box-shadow: var(--co-shadow);\n  animation: co-rise 0.16s var(--co-ease);\n  z-index: 2;\n}\n\n/* The words the pin is about, so the comment is written with them in view\n   rather than behind the box being typed into. */\n.osp-overlay .co-draft-quote {\n  margin-bottom: 8px;\n  padding-left: 8px;\n  border-left: 2px solid var(--co-aim-line);\n  color: var(--co-fg-2);\n  font-size: 11px;\n  line-height: 16px;\n  overflow-wrap: break-word;\n  display: -webkit-box;\n  -webkit-line-clamp: 2;\n  line-clamp: 2;\n  -webkit-box-orient: vertical;\n  overflow: hidden;\n}\n\n.osp-overlay .co-draft-foot { display: flex; gap: 4px; margin-top: 8px; }\n/* Three buttons, one of them chosen. Only the chosen one wears its hue: all\n   three coloured at once would be a row of swatches to decode rather than a\n   question with an answer already in it. */\n.osp-overlay .co-pri-opt {\n  padding: 2px 8px;\n  background: transparent;\n  border-color: transparent;\n  color: var(--co-fg-3);\n  cursor: pointer;\n}\n.osp-overlay .co-pri-opt:hover { color: var(--co-pri-fg); border-color: var(--co-pri-line); }\n.osp-overlay .co-pri-opt[data-on] {\n  background: var(--co-pri-bg);\n  border-color: var(--co-pri-line);\n  color: var(--co-pri-fg);\n}\n\n.osp-overlay .co-input {\n  position: relative;\n  min-height: 30px;\n  border-radius: var(--co-r-2);\n  background: var(--co-bg-2);\n  border: 1px solid transparent;\n  transition: border-color 0.14s, background 0.14s;\n}\n.osp-overlay .co-input:focus-within { border-color: var(--co-pin); background: var(--co-bg); }\n.osp-overlay .co-input textarea {\n  display: block;\n  width: 100%;\n  min-height: 28px;\n  max-height: 200px;\n  padding: 4px 34px 4px 9px;\n  border: 0;\n  border-radius: var(--co-r-2);\n  background: transparent;\n  color: var(--co-fg);\n  font: inherit;\n  line-height: 20px;\n  resize: none;\n  outline: none;\n  overflow: hidden;\n}\n.osp-overlay .co-input textarea::placeholder { color: var(--co-fg-3); }\n.osp-overlay .co-input[data-filled] { min-height: 58px; }\n.osp-overlay .co-input[data-filled] textarea { padding-right: 9px; padding-bottom: 30px; }\n\n.osp-overlay .co-send {\n  position: absolute;\n  right: 4px;\n  top: 50%;\n  transform: translateY(-50%);\n  width: 23px;\n  height: 23px;\n  padding: 0;\n  border: 0;\n  border-radius: 50%;\n  background: var(--co-pin);\n  color: #fff;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  transition: background 0.14s, transform 0.14s var(--co-ease);\n}\n.osp-overlay .co-input[data-filled] .co-send { top: auto; bottom: 5px; transform: none; }\n.osp-overlay .co-send:hover:not(:disabled) { background: var(--co-ink); }\n.osp-overlay .co-send:disabled { background: var(--co-line); color: var(--co-fg-3); cursor: default; }\n\n/* --- the modal, for a name and for a confirmation --------------------- */\n\n.osp-overlay .co-scrim {\n  position: fixed;\n  inset: 0;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  pointer-events: auto;\n  background: rgba(10, 12, 15, 0.45);\n  z-index: 3;\n}\n.osp-overlay .co-modal {\n  width: 380px;\n  max-width: calc(100vw - 32px);\n  background: var(--co-bg);\n  border: 1px solid var(--co-line);\n  border-radius: var(--co-r-3);\n  box-shadow: var(--co-shadow);\n  animation: co-rise 0.18s var(--co-ease);\n}\n.osp-overlay .co-modal-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  height: 42px;\n  padding: 0 8px 0 16px;\n  border-bottom: 1px solid var(--co-line);\n}\n.osp-overlay .co-modal-head h3 { font-size: 13px; font-weight: 550; }\n.osp-overlay .co-modal-body { padding: 14px 16px 16px; }\n.osp-overlay .co-modal-body p {\n  margin-bottom: 14px;\n  color: var(--co-fg-2);\n  line-height: 19px;\n}\n/* The part of an answer nobody asked for but is owed anyway: what the\n   import left out, and why the number is smaller than expected. */\n.osp-overlay .co-modal-body .co-modal-note {\n  margin-top: -6px;\n  color: var(--co-fg-3);\n  font-size: 11px;\n  line-height: 17px;\n}\n\n.osp-overlay .co-field {\n  width: 100%;\n  height: 34px;\n  margin-bottom: 12px;\n  padding: 0 10px;\n  border: 1px solid var(--co-line);\n  border-radius: var(--co-r-2);\n  background: var(--co-bg-2);\n  color: var(--co-fg);\n  font: inherit;\n  outline: none;\n  transition: border-color 0.14s, background 0.14s;\n}\n.osp-overlay .co-field::placeholder { color: var(--co-fg-3); }\n.osp-overlay .co-field:focus { border-color: var(--co-pin); background: var(--co-bg); }\n\n.osp-overlay .co-submit {\n  width: 100%;\n  height: 34px;\n  border: 0;\n  border-radius: var(--co-r-2);\n  background: var(--co-pin);\n  color: #fff;\n  font: inherit;\n  font-weight: 550;\n  transition: background 0.14s, opacity 0.14s;\n}\n.osp-overlay .co-submit:hover:not(:disabled) { background: var(--co-ink); }\n.osp-overlay .co-submit:disabled { opacity: 0.45; cursor: not-allowed; }\n/* Deeper and duller than the mark ink, so the one irreversible button in\n   here is never mistaken for the colour that merely means \"open\". */\n.osp-overlay .co-submit[data-danger] { background: var(--co-danger); }\n.osp-overlay .co-submit[data-danger]:hover:not(:disabled) { background: #751509; }\n\n/* --- motion, for people who have asked for less of it ------------------ */\n\n@media (prefers-reduced-motion: reduce) {\n  .osp-overlay *,\n  .osp-overlay *::before,\n  .osp-overlay *::after {\n    animation-duration: 0.01ms !important;\n    animation-iteration-count: 1 !important;\n    transition-duration: 0.01ms !important;\n  }\n}\n";
 (function () {
   var holder = document.querySelector('meta[name="osp-review"]');
   if (!holder) return;
@@ -123,7 +123,20 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
     typeof config.shared.repo === "string" &&
     config.shared.owner &&
     config.shared.repo
-      ? { owner: config.shared.owner, repo: config.shared.repo }
+      ? {
+          owner: config.shared.owner,
+          repo: config.shared.repo,
+          // github.com unless the site is on an Enterprise Server.
+          api: String(config.shared.api || "https://api.github.com").replace(/\/+$/, ""),
+          web: String(config.shared.web || "https://github.com").replace(/\/+$/, ""),
+          // The owner's own sign-in Worker, when there is one.
+          signin:
+            typeof config.shared.signin === "string" && /^https:\/\//.test(config.shared.signin)
+              ? config.shared.signin.replace(/\/+$/, "")
+              : "",
+          // Readable only signed in.
+          private: config.shared.private === true,
+        }
       : null;
 
   /*
@@ -135,6 +148,19 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
    * send it to, and the export repeats it at the moment it matters.
    */
   var CONTACT = typeof config.contact === "string" ? config.contact : "";
+
+  /*
+   * Make the opening tap without asking, when a comment is opened from the
+   * panel and the popup or sheet it was left in is shut.
+   *
+   * On in the plugin's settings unless the owner turned it off, which is
+   * written into the page only when it is on. The tap runs the prototype's
+   * own code, and in an application the tap that raised a confirmation can
+   * be the one that deletes something; in a clickable prototype it is nearly
+   * always harmless, and a button standing between the reviewer and the pin
+   * is only in the way. See `reopenButton`.
+   */
+  var AUTO_REOPEN = config.autoReopen === true;
 
   /*
    * Stamping block anchors here, for a page the build did not render.
@@ -269,7 +295,9 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
     var out = [];
     var view = doc.defaultView || window;
     if (!view.getComputedStyle) return out;
-    var all = doc.body ? doc.body.getElementsByTagName("*") : [];
+    // A static list, not a live collection: reading a live one by index
+    // costs a walk of the page per read in some DOMs (jsdom's, at least).
+    var all = doc.body ? doc.body.querySelectorAll("*") : [];
     var asked = 0;
     for (var i = 0; i < all.length && asked < SCROLLER_SCAN_LIMIT; i++) {
       var el = all[i];
@@ -393,7 +421,28 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
   }
 
   function sameRoute(a, b) {
-    return portableRoute(a) === portableRoute(b);
+    return routeKey(a) === routeKey(b);
+  }
+
+  /*
+   * A route as compared: page-relative, with its query parameters sorted.
+   *
+   * An application that keeps several things in the query writes them in
+   * the order they were last set, so `?week=2&tab=home` and
+   * `?tab=home&week=2` are one screen reached two ways. Compared as
+   * strings they were two: the pin was hidden on the second, and a click on
+   * its comment reloaded the page it was already on.
+   */
+  function routeKey(route) {
+    var text = portableRoute(route);
+    if (!text) return text;
+    var cut = text.indexOf("#");
+    var hash = cut === -1 ? "" : text.slice(cut);
+    var rest = cut === -1 ? text : text.slice(0, cut);
+    var q = rest.indexOf("?");
+    if (q === -1) return text;
+    var params = rest.slice(q + 1).split("&").filter(Boolean).sort();
+    return rest.slice(0, q) + (params.length ? "?" + params.join("&") : "") + hash;
   }
 
   /*
@@ -568,6 +617,32 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
     if (!doc) return false;
     if (!comment.froute) return true;
     return frameRouteOf(doc) === comment.froute;
+  }
+
+  /*
+   * Whether a framed comment's frame is showing the page it was left on,
+   * for a prototype whose screens are siblings shown one at a time.
+   *
+   * The address is not enough there: such a prototype swaps screens without
+   * changing it, so every screen has the same `froute`, and a click on a
+   * comment had nowhere to go. `fview` is the frame's own deck key, the
+   * same thing `view` is for a deck at the top, and it is matched the same
+   * way -- see `onThisView`. A comment without one is on every screen of
+   * its route, which is what it meant when it was written.
+   */
+  function onFrameView(comment) {
+    if (!comment.frame || !comment.fview) return true;
+    var doc = docFor(comment);
+    if (!doc) return false;
+    if (currentViewKey(doc) === comment.fview) return true;
+    if (viewPagesShowing(comment.fview, doc)) return true;
+    // As for a deck at the top; see `anchorOnShownPage`.
+    return anchorOnShownPage(comment);
+  }
+
+  /* The frame is on the comment's address and on its page. */
+  function onFrameScreen(comment) {
+    return onFrameRoute(comment) && onFrameView(comment);
   }
 
   /*
@@ -763,6 +838,9 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
     var out = [];
     for (var i = 0; i < kids.length; i++) {
       if (kids[i].id === "osp-overlay-host") continue;
+      // A deck's slide library (Edit mode's Insert offers its layouts) is
+      // hidden beside the slides, and is not one of them.
+      if (kids[i].hasAttribute && kids[i].hasAttribute("data-slide-library")) continue;
       out.push(kids[i]);
     }
     return out;
@@ -956,11 +1034,18 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
    * from this one walk -- which page is showing, and which element is a
    * given page -- so the two cannot disagree about what a deck is.
    */
-  function deckGroups() {
-    if (!STAMP_AT_RUNTIME) return [];
+  function deckGroups(inDoc) {
+    var doc = inDoc || document;
+    /*
+     * A framed screen is an application whatever the page around it is, as
+     * in `contextOf`: a phone prototype whose screens are siblings shown
+     * one at a time is a deck to this walk, inside its frame.
+     */
+    if (doc === document && !STAMP_AT_RUNTIME) return [];
+    if (!doc.body) return [];
 
     var found = [];
-    var queue = [document.body];
+    var queue = [doc.body];
     var seen = 0;
 
     while (queue.length && seen < VIEW_SCAN_LIMIT) {
@@ -1011,10 +1096,8 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
     return found;
   }
 
-  function currentViewKey() {
-    if (!STAMP_AT_RUNTIME) return "";
-
-    var groups = deckGroups();
+  function currentViewKey(inDoc) {
+    var groups = deckGroups(inDoc);
     var parts = [];
     for (var i = 0; i < groups.length; i++) parts.push(viewKeyOf(groups[i].shown));
 
@@ -1049,7 +1132,50 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
   function onThisView(comment) {
     if (!comment.view) return true;
     if (comment.view === viewKey) return true;
-    return viewPagesShowing(comment.view);
+    if (viewPagesShowing(comment.view)) return true;
+    return anchorOnShownPage(comment);
+  }
+
+  /*
+   * The comment's own block is on screen, inside the page that is showing.
+   *
+   * A view key names the shown member of *every* one-of-many run in the
+   * document, and in an application most of those runs are incidental: a
+   * banner that rotates, an empty state beside its list, a sheet that was
+   * open when the pin went down. Any one of them differing later made the
+   * key differ, and the pin was hidden on the very screen it was left on --
+   * while the card, which is placed off the block, opened beside the spot
+   * where it should have been.
+   *
+   * A block that is showing, inside a page that is showing, is on that
+   * page; that is the whole of what the key was standing in for. Only
+   * inside one: a block outside every page -- a deck's footer, shown on all
+   * of them -- proves nothing about which page it was left on, and keeps
+   * the key's answer.
+   */
+  /*
+   * Whether the comment's own block is on screen: the test of having
+   * arrived, rather than whether a pin is drawn. On an application a pin is
+   * drawn at its stored point when its block is missing (see `spot`), so
+   * a pin says nothing about which screen is up.
+   */
+  function reached(comment) {
+    if (comment.block) {
+      var target = anchorFor(comment);
+      return !!target && showing(target);
+    }
+    if (comment.context) return contextOpen(comment);
+    return true;
+  }
+
+  function anchorOnShownPage(comment) {
+    var target = anchorFor(comment);
+    if (!target || !showing(target)) return false;
+    var groups = deckGroups(target.ownerDocument);
+    for (var i = 0; i < groups.length; i++) {
+      if (groups[i].shown.contains(target)) return true;
+    }
+    return false;
   }
 
   /*
@@ -1075,10 +1201,10 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
    * form carries the tag and the count is that an index is not an identity.
    * Those keep the comparison they had.
    */
-  function viewPagesShowing(key) {
+  function viewPagesShowing(key, inDoc) {
     var parts = String(key).split(">");
     for (var i = 0; i < parts.length; i++) {
-      if (!contextNode(parts[i])) return false;
+      if (!contextNode(parts[i], inDoc)) return false;
     }
     return true;
   }
@@ -1210,8 +1336,13 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
    * and there is nothing in it that opens and closes.
    */
   function contextOf(node) {
-    if (!STAMP_AT_RUNTIME) return null;
     var doc = node && node.ownerDocument ? node.ownerDocument : document;
+    /*
+     * A framed screen is an application whatever the page around it is: a
+     * prototype embedded in a note opens sheets and popups exactly as it
+     * does on a page of its own, though the note around it does not.
+     */
+    if (!STAMP_AT_RUNTIME && doc === document) return null;
     var up = 0;
     for (var el = node; el && el.nodeType === 1; el = el.parentNode) {
       if (el === doc.body || el === doc.documentElement) break;
@@ -1361,7 +1492,13 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
     if (!contextClosed(comment)) return false;
     var doc = docFor(comment);
     if (!doc) return false;
-    var holder = contextNodes(comment.context, doc)[0];
+    // Of several sheets with the same key, the one the comment's block is in.
+    var holders = contextNodes(comment.context, doc);
+    var target = anchorFor(comment);
+    var holder = holders[0];
+    for (var h = 0; target && h < holders.length; h++) {
+      if (holders[h].contains(target)) holder = holders[h];
+    }
     if (!holder) return false;
 
     var changes = [];
@@ -1407,8 +1544,19 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
    * is what a pin dropped a moment later in something that had just opened
    * records as that thing's opener.
    */
-  var lastTap = null;
-  var TAP_MEMORY_MS = 120000;
+  /*
+   * A few taps, not one. The tap that raised a sheet is often followed by
+   * taps inside it -- a switch flipped, a field focused -- before the pin
+   * goes down, and keeping only the last one lost the opener to them.
+   *
+   * Ten minutes, not two: reading a sheet and deciding what to say about it
+   * takes longer than two, and the opener was being dropped for it.
+   */
+  var taps = [];
+  var TAP_MEMORY_MS = 600000;
+  // Room for a trail and the taps around it; see `trailTo`.
+  var TAP_LIMIT = 16;
+  var TRAIL_LIMIT = 6;
 
   function noteTap(event) {
     if (mode !== "view") return;
@@ -1416,13 +1564,95 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
     if (!target || target.nodeType !== 1 || target === host) return;
     var block = nearestBlock(target);
     if (!block) return;
-    lastTap = {
+    taps.push({
       node: block,
       block: block.getAttribute(BLOCK_ATTR),
       text: clip(block.textContent),
       doc: block.ownerDocument,
+      // Where it was made, read before the tap has had any effect.
+      place: placeOf(block.ownerDocument),
       at: Date.now(),
-    };
+    });
+    if (taps.length > TAP_LIMIT) taps.shift();
+  }
+
+  /*
+   * The address a document is at, as a trail compares it: the page's own
+   * route at the top, the frame and its screen inside one.
+   */
+  function placeOf(doc) {
+    if (doc === document) return String(routeKey(currentRoute()) || "");
+    return (frameKeyOf(doc) || "") + "@" + frameRouteOf(doc);
+  }
+
+  /*
+   * The taps that led from the comment's address to the screen it was left
+   * on: every recent tap made since the address was last what it is now,
+   * oldest first.
+   *
+   * The address is the one way back the overlay has, and it reaches only
+   * what the address names. A prototype that opens a detail screen or a
+   * step without changing its address has screens the address cannot tell
+   * apart, and the only way to one of them is the taps that got there. So
+   * they are kept, and made again when the comment is opened (`chaseMark`)
+   * -- only while the comment's block is not yet on screen, so a trail is
+   * never walked for a comment already in sight.
+   *
+   * Left out: taps inside the sheet the pin is in, which were on the sheet
+   * and not on the way to it. The tap that opened the sheet stays in, as
+   * the last step: a "context" is any named ancestor, and one that never
+   * closes -- an app's `#app` wrapper -- has the last tap for its opener
+   * when that tap was really the step to this screen. The walk hands over
+   * to the opener only while the context is actually shut.
+   */
+  function trailTo(doc, holder) {
+    var here = placeOf(doc);
+    var now = Date.now();
+    var out = [];
+    for (var i = taps.length - 1; i >= 0; i--) {
+      var tap = taps[i];
+      if (tap.doc !== doc) continue;
+      if (now - tap.at >= TAP_MEMORY_MS) break;
+      // Made at another address: the trail starts after it.
+      if (tap.place !== here) break;
+      if (!tap.block) continue;
+      if (holder && tapInside(tap, holder)) continue;
+      out.unshift({ block: tap.block, text: tap.text });
+    }
+    return out.slice(-TRAIL_LIMIT);
+  }
+
+  function tapInside(tap, holder) {
+    return tap.node.isConnected
+      ? holder.contains(tap.node)
+      : !!holder.querySelector("[" + BLOCK_ATTR + '="' + cssQuote(tap.block) + '"]');
+  }
+
+  /*
+   * The tap that opened `holder`: the newest recent tap on its screen that
+   * was outside it.
+   *
+   * The tapped element is not required to still be in the page. A
+   * prototype that redraws its controls on every change -- a toolbar
+   * that sets its own innerHTML -- has replaced the button by the time the
+   * pin goes down, and that is no reason to forget the tap: the opener is
+   * kept as a block id and looked up again when it is replayed. For such a
+   * tap "outside" is asked of the id instead, so a redrawn button inside
+   * the sheet is still not taken for the one that raised it.
+   */
+  function openerTap(holder, doc) {
+    var now = Date.now();
+    for (var i = taps.length - 1; i >= 0; i--) {
+      var tap = taps[i];
+      if (tap.doc !== doc || !tap.block) continue;
+      if (now - tap.at >= TAP_MEMORY_MS) break;
+      if (!tapInside(tap, holder)) return tap;
+    }
+    return null;
+  }
+
+  function cssQuote(value) {
+    return String(value).replace(/["\\]/g, "\\$&");
   }
 
   document.addEventListener("click", noteTap, true);
@@ -1430,14 +1660,19 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
   /* The element a comment's opener names, now, in the comment's document. */
   function openerNode(comment) {
     if (!comment.opener || !comment.opener.block) return null;
+    return tappedNode(comment, comment.opener.block);
+  }
+
+  /* The element a recorded tap landed on, now, in the comment's document. */
+  function tappedNode(comment, id) {
     var doc = docFor(comment);
     if (!doc) return null;
     var map = comment.frame ? blocksFor(comment) : blocks;
-    var direct = map[comment.opener.block];
+    var direct = map[id];
     if (direct) return direct;
     // Renumbered, as a row's buttons are when the list above them changes:
     // the same rule as an anchor, one candidate or none.
-    var base = baseOf(comment.opener.block);
+    var base = baseOf(id);
     var found = null;
     for (var key in map) {
       if (!Object.prototype.hasOwnProperty.call(map, key)) continue;
@@ -1450,26 +1685,68 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
 
   /* Makes the opening tap again, then waits for the pin to appear. */
   function replayOpener(comment) {
-    var node = openerNode(comment);
+    if (!tapOpener(comment)) return false;
+    chaseMark(comment, true);
+    return true;
+  }
+
+  /* The opening tap alone, for a caller that is already waiting on the pin. */
+  function tapOpener(comment) {
+    return tapNode(openerNode(comment));
+  }
+
+  function tapNode(node) {
     if (!node) return false;
     if (typeof node.click === "function") node.click();
     else node.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
-    chaseMark(comment);
     return true;
   }
 
   /** Whether a comment's context is on screen, or it has none to be in. */
   function contextOpen(comment) {
     if (!comment.context) return true;
+    return !!holderFor(comment);
+  }
+
+  /*
+   * The on-screen element a comment's context names, for this comment.
+   *
+   * A `#id` or attribute key names one thing. A `~` key does not: every
+   * bottom sheet in a prototype is a `div.sheet`, so "is a `~div.sheet`
+   * showing" was answered yes by whichever sheet was up. A comment left in
+   * the filters sheet then read as open while the share sheet was showing,
+   * found no block, and told the reviewer its block had been rewritten --
+   * with no offer to open the sheet it was really in.
+   *
+   * So for a `~` key the comment's own block decides, when it can be found:
+   * the context is open only if a showing match holds it (or, for a pin on
+   * a popover's padding anchored to the section around it, is held by it).
+   * A block that cannot be found at all decides nothing, and the first
+   * showing match stands, as before -- the sheet may be the right one with
+   * its text rewritten, and `whyLost` says both possibilities.
+   */
+  function holderFor(comment) {
+    if (!comment.context) return null;
     var doc = docFor(comment);
-    return !!doc && !!contextNode(comment.context, doc);
+    if (!doc) return null;
+    var key = String(comment.context);
+    if (key.charAt(0) !== "~" || !comment.block) return contextNode(key, doc);
+    var target = anchorFor(comment);
+    if (!target) return contextNode(key, doc);
+    var nodes = contextNodes(key, doc);
+    for (var i = 0; i < nodes.length; i++) {
+      var node = nodes[i];
+      if (!(node.contains(target) || target.contains(node))) continue;
+      if (showing(node) && inSight(node)) return node;
+    }
+    return null;
   }
 
   /** The one case a reviewer needs told: it is in something, and it is shut. */
   function contextClosed(comment) {
     // On a screen the frame is not showing, nothing about it is known --
     // "closed" would send the reviewer looking for a dialog to open.
-    if (comment.frame && !onFrameRoute(comment)) return false;
+    if (comment.frame && !onFrameScreen(comment)) return false;
     return !!comment.context && !contextOpen(comment);
   }
 
@@ -1507,7 +1784,10 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
     // Which screen each frame is on, so a frame navigating is a change too.
     var frames = reviewFrames();
     for (var f = 0; f < frames.length; f++) {
-      out.push(frames[f].key + "@" + frameRouteOf(frames[f].doc));
+      // And which of its pages, for a screen that swaps them in place.
+      out.push(
+        frames[f].key + "@" + frameRouteOf(frames[f].doc) + "|" + currentViewKey(frames[f].doc),
+      );
     }
     return out.join(">");
   }
@@ -1589,15 +1869,22 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
    * where the next round finds it. Four is more levels of deck than anyone
    * builds, and the loop stops early the moment a round changes nothing.
    */
-  function turnToView(target) {
+  function turnToView(target, inDoc) {
     if (!target) return true;
-    checkView();
-    if (viewKey === target) return true;
+    var doc = inDoc || document;
+    // The top document's key is kept in `viewKey`, which the rest of the
+    // overlay reads; a frame's is asked for fresh, since nothing stores it.
+    var now = function () {
+      if (doc !== document) return currentViewKey(doc);
+      checkView();
+      return viewKey;
+    };
+    if (now() === target) return true;
 
     var wanted = String(target).split(">");
 
     for (var round = 0; round < 4; round++) {
-      var groups = deckGroups();
+      var groups = deckGroups(doc);
       var moved = false;
 
       for (var g = 0; g < groups.length; g++) {
@@ -1616,12 +1903,10 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
       }
 
       if (!moved) break;
-      checkView();
-      if (viewKey === target) return true;
+      if (now() === target) return true;
     }
 
-    checkView();
-    return viewKey === target;
+    return now() === target;
   }
 
   /*
@@ -1774,17 +2059,29 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
     // nulled when absent, so a comment that never had one stores as before.
     if (typeof row.frame === "string" && row.frame) {
       row.froute = typeof row.froute === "string" ? row.froute : null;
+      // Which page of a screen that swaps pages in place; see `onFrameView`.
+      if (typeof row.fview !== "string" || !row.fview) delete row.fview;
       row.fx = typeof row.fx === "number" ? row.fx : null;
       row.fy = typeof row.fy === "number" ? row.fy : null;
     } else {
       delete row.frame;
       delete row.froute;
+      delete row.fview;
       delete row.fx;
       delete row.fy;
     }
     if (row.pending !== true) delete row.pending;
+    if (row.awaitingSignin !== true) delete row.awaitingSignin;
     if (!Array.isArray(row.reveal)) delete row.reveal;
     if (!row.opener || typeof row.opener.block !== "string") delete row.opener;
+    if (Array.isArray(row.trail)) {
+      row.trail = row.trail
+        .filter(function (step) {
+          return step && typeof step.block === "string" && step.block;
+        })
+        .slice(-TRAIL_LIMIT);
+    }
+    if (!Array.isArray(row.trail) || !row.trail.length) delete row.trail;
     row.blockText = typeof row.blockText === "string" ? row.blockText : "";
     row.resolved = row.resolved === true;
     row.priority = priOf(row.priority);
@@ -2324,6 +2621,16 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
       ["path", { d: "M16 12h.01" }],
     ],
     panel: [["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2" }], ["path", { d: "M15 3v18" }]],
+    /* Lucide's pencil, for edit mode. */
+    pencil: [
+      [
+        "path",
+        {
+          d: "M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z",
+        },
+      ],
+      ["path", { d: "m15 5 4 4" }],
+    ],
     toLeft: [
       ["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2" }],
       ["path", { d: "M9 3v18" }],
@@ -2669,6 +2976,15 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
   var list = el("div", "co-list");
   panel.appendChild(list);
 
+  /*
+   * The same panel holds Edit mode's inspector. The two never show at once,
+   * so they share one shell: one side, one width, one resize handle, and
+   * the notch keeps clear of it the same way. Edit mode draws into this
+   * slot; the review list's parts are hidden while it does.
+   */
+  var editSlot = el("div", "co-edit-slot");
+  panel.appendChild(editSlot);
+
   /* --- the notch ---------------------------------------------------- */
 
   var notch = el("div", "co-notch");
@@ -2688,12 +3004,23 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
     ? [
         ["view", ICONS.cursor, "View mode \u2014 read and click the page (V)"],
         ["comment", ICONS.bubble, "Comment mode \u2014 click to drop a pin (C)"],
-        ["review", ICONS.panel, "Review mode \u2014 step through and resolve (R)"],
+        ["review", ICONS.panel, "Review mode \u2014 step through and resolve"],
       ]
     : [
         ["view", ICONS.cursor, "View mode \u2014 read and click the page (V)"],
-        ["review", ICONS.panel, "Review mode \u2014 read the comments (R)"],
+        ["review", ICONS.panel, "Review mode \u2014 read the comments"],
       ];
+  /*
+   * Edit mode, when the page came with the edit notch in it.
+   *
+   * Nothing here knows how to edit. The review server adds the edit script
+   * to an as-is page in a local preview, and only there; that script leaves
+   * `window.__ospEdit` behind, and this adds a mode that hands it the
+   * shadow root to draw in. A build never contains it, so on a published
+   * site this is always false.
+   */
+  var EDIT = window.__ospEdit && typeof window.__ospEdit.enter === "function" ? window.__ospEdit : null;
+  if (EDIT) MODES.push(["edit", ICONS.pencil, EDIT.title]);
   // The sliding chip is sized off this, so it has to be told how many stops
   // it has rather than assuming three.
   modes.setAttribute("data-modes", String(MODES.length));
@@ -2706,6 +3033,25 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
     modeBtn.appendChild(icon(MODES[m][1]));
     modes.appendChild(modeBtn);
     modeBtns.push(modeBtn);
+  }
+  /*
+   * How many comments are still open, on the review button, so a reader in
+   * View or Comment mode can see there is something to step through without
+   * opening the panel. Drawn with the panel's own tallies in renderPanel.
+   */
+  var reviewBtn = modes.querySelector('[data-mode="review"]');
+  var reviewBadge = el("span", "co-mode-badge");
+  reviewBadge.setAttribute("aria-hidden", "true");
+  reviewBadge.hidden = true;
+  if (reviewBtn) reviewBtn.appendChild(reviewBadge);
+  var reviewTitle = reviewBtn ? reviewBtn.getAttribute("title") : "";
+  function showOpenCount(open) {
+    if (!reviewBtn) return;
+    reviewBadge.hidden = open === 0;
+    reviewBadge.textContent = open > 99 ? "99+" : String(open);
+    var label = open ? reviewTitle + " (" + open + " open)" : reviewTitle;
+    reviewBtn.setAttribute("title", label);
+    reviewBtn.setAttribute("aria-label", label);
   }
   notch.appendChild(modes);
   wrap.appendChild(notch);
@@ -3077,7 +3423,7 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
     var inFrame = null;
     if (comment.frame) {
       var doc = docFor(comment);
-      if (!doc || !onFrameRoute(comment)) return null;
+      if (!doc || !onFrameScreen(comment)) return null;
       inFrame = frameOf(doc);
       if (!inFrame || !showing(inFrame)) return null;
     }
@@ -3101,7 +3447,7 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
      * its own box is what the pin should move with.
      */
     if (target && comment.context && typeof comment.cx === "number") {
-      var nearer = contextNode(comment.context, docFor(comment));
+      var nearer = holderFor(comment);
       if (nearer && nearer !== target && target.contains(nearer)) target = null;
     }
 
@@ -3136,7 +3482,8 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
      * panel, which is the honest half: the pin says where, and the panel
      * says the text it was about has changed.
      */
-    if (comment.block && !STAMP_AT_RUNTIME) return null;
+    // A framed screen is an application, whatever the page around it is.
+    if (comment.block && !STAMP_AT_RUNTIME && !comment.frame) return null;
 
     /*
      * The same reasoning, for a deck that mounts one page at a time rather
@@ -3163,7 +3510,7 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
      * `rx`/`ry` do for a block.
      */
     if (comment.context && typeof comment.cx === "number") {
-      var holder = contextNode(comment.context, docFor(comment));
+      var holder = holderFor(comment);
       if (holder) {
         var area = topRect(holder);
         var hx = area.left + comment.cx * area.width;
@@ -3270,7 +3617,7 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
   function orphaned(comment) {
     // A screen the frame is not showing cannot be searched, which is not
     // the same thing as the block being gone from it.
-    if (comment.frame && !onFrameRoute(comment)) return false;
+    if (comment.frame && !onFrameScreen(comment)) return false;
     // Inside something that is shut: the block went with it, and the panel
     // says so by naming what it is in. "Rewritten" would be untrue.
     if (contextClosed(comment)) return false;
@@ -3298,9 +3645,61 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
       if (!Object.prototype.hasOwnProperty.call(blocks, key)) continue;
       if (baseOf(key) === base || key === base) copies++;
     }
-    return copies > 1
-      ? "Anchor lost: this text is now on the page more than once, so the comment could not be placed."
-      : "Anchor lost: this block has been rewritten since.";
+    if (copies > 1) {
+      return "Anchor lost: this text is now on the page more than once, so the comment could not be placed.";
+    }
+    /*
+     * In a sheet named only by its tag and class, and one like it is up.
+     * Whether it is this comment's sheet with the text changed, or another
+     * sheet altogether, cannot be told from here, so both are said.
+     */
+    if (comment.context && String(comment.context).charAt(0) === "~") {
+      return (
+        "Anchor lost: this block is not in the " +
+        viewLabel(comment.context) +
+        " showing now. It may be in a different one, or it has been rewritten since."
+      );
+    }
+    return "Anchor lost: this block has been rewritten since.";
+  }
+
+  /*
+   * The button that makes the opening tap again, or null when there is no
+   * tap to make: none was recorded, or the control it was is not on this
+   * screen.
+   */
+  function reopenButton(comment) {
+    if (!comment.opener || !openerNode(comment)) return null;
+    var again = el("button", "co-reopen", "Reopen");
+    again.setAttribute("data-reopen", "");
+    again.setAttribute(
+      "title",
+      "Taps “" + (comment.opener.text || "the control") + "” again, as it was tapped to open this",
+    );
+    again.addEventListener("click", function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+      replayOpener(comment);
+    });
+    return again;
+  }
+
+  /* Why `reopenButton` gave nothing, in terms the reviewer can act on. */
+  function whyNoReopen(comment) {
+    if (comment.opener && comment.opener.text) {
+      return (
+        "Reopen taps “" +
+        comment.opener.text +
+        "”, which is not on this screen. Go to where it is, or open the " +
+        viewLabel(comment.context) +
+        " yourself."
+      );
+    }
+    return (
+      "No tap was recorded that opened it, so it cannot be reopened from here. Open the " +
+      viewLabel(comment.context) +
+      " in the prototype to see the pin."
+    );
   }
 
   /*
@@ -3567,6 +3966,8 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
      */
     var where = [];
     if (framed) where.push(framed);
+    // The page of the screen, for a framed prototype that swaps them in place.
+    if (comment.frame && comment.fview) where.push(viewLabel(comment.fview));
     if (comment.view) where.push(viewLabel(comment.view));
     if (contextClosed(comment)) {
       where.push(viewLabel(comment.context) + " (closed)");
@@ -3804,6 +4205,7 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
     var open_ = 0;
     for (var t = 0; t < rows.length; t++) if (!rows[t].resolved) open_++;
     var tallies = [rows.length, open_, rows.length - open_];
+    showOpenCount(open_);
 
     for (var i = 0; i < filterBtns.length; i++) {
       if (FILTERS[i] === filter) filterBtns[i].setAttribute("data-active", "");
@@ -3831,6 +4233,28 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
     sideBtn.appendChild(icon(side === "right" ? ICONS.toLeft : ICONS.toRight));
 
     clear(list);
+    /*
+     * Signing in, offered where the comments are: on a private repository
+     * it is the only way to see any, and on a public one the way to post
+     * without a GitHub tab each time.
+     */
+    if (SHARED && SHARED.signin && !signedIn()) {
+      var invite = el("div", "co-pop-note co-shared-note co-signin");
+      invite.appendChild(
+        el(
+          "div",
+          "co-warn",
+          authNote ||
+            (SHARED.private
+              ? "Sign in with GitHub to see and post comments."
+              : "Sign in with GitHub to post from this page."),
+        ),
+      );
+      var inviteBtn = el("button", "co-reopen", "Sign in");
+      inviteBtn.addEventListener("click", signIn);
+      invite.appendChild(inviteBtn);
+      list.appendChild(invite);
+    }
     var shown = [];
     for (var j = 0; j < rows.length; j++) if (passes(rows[j])) shown.push(rows[j]);
 
@@ -4091,6 +4515,14 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
     renderPopup();
     renderPins();
     renderPanel();
+    /*
+     * Still shut, and the owner asked for the tap to be made rather than
+     * offered. After the card is drawn: `chaseMark` gives up on a card that
+     * is not showing, and it is what redraws this one once the sheet is up.
+     */
+    if (AUTO_REOPEN && !peek && contextClosed(comment) && openerNode(comment)) {
+      replayOpener(comment);
+    }
   }
 
   function closePopup() {
@@ -4246,23 +4678,19 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
      */
     if (contextClosed(comment) && !(peek && peek.id === comment.id)) {
       var shut = el("div", "co-pop-note co-shut");
-      shut.appendChild(
+      var said = el("div", "co-shut-text");
+      said.appendChild(
         el("div", "co-warn", "Left inside " + viewLabel(comment.context) + ", which is closed."),
       );
-      if (comment.opener && openerNode(comment)) {
-        var again = el("button", "co-reopen", "Reopen");
-        again.setAttribute("data-reopen", "");
-        again.setAttribute(
-          "title",
-          "Taps “" + (comment.opener.text || "the control") + "” again, as it was tapped to open this",
-        );
-        again.addEventListener("click", function (event) {
-          event.preventDefault();
-          event.stopPropagation();
-          replayOpener(comment);
-        });
-        shut.appendChild(again);
-      }
+      var again = reopenButton(comment);
+      /*
+       * No button, and why. Leaving it out without a word read as the
+       * feature being broken, and the reviewer is the one who can act: by
+       * opening the thing in the prototype themselves.
+       */
+      if (!again) said.appendChild(el("div", "co-shut-why", whyNoReopen(comment)));
+      shut.appendChild(said);
+      if (again) shut.appendChild(again);
       popup.appendChild(shut);
     }
 
@@ -4270,6 +4698,10 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
       var note = el("div", "co-pop-note");
       note.appendChild(el("div", "co-warn", whyLost(comment)));
       if (comment.blockText) note.appendChild(el("div", "co-quote", comment.blockText));
+      // A different sheet of the same kind may be the one up: the tap that
+      // opened this comment's is still worth offering.
+      var retry = comment.context && String(comment.context).charAt(0) === "~" && reopenButton(comment);
+      if (retry) note.appendChild(retry);
       popup.appendChild(note);
     }
 
@@ -4340,20 +4772,53 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
       popup.appendChild(talk);
     } else if (comment.pending) {
       var waiting = el("div", "co-pop-note co-shared-note");
+      var failed = postErrors[comment.id];
+      var viaForm = !SHARED.signin || (!signedIn() && !comment.awaitingSignin);
       waiting.appendChild(
         el(
           "div",
           "co-warn",
-          "Posting: finish in the GitHub tab. Everyone sees it once it is posted.",
+          failed
+            ? failed
+            : comment.awaitingSignin
+              ? "Waiting for you to sign in with GitHub."
+              : viaForm
+                ? "Posting: finish in the GitHub tab. Everyone sees it once it is posted."
+                : "Posting to GitHub…",
         ),
       );
-      var retry = el("button", "co-reopen", "Open the form again");
-      retry.addEventListener("click", function (event) {
-        event.preventDefault();
-        event.stopPropagation();
-        window.open(issueFormUrl(comment), "_blank", "noopener");
-      });
-      waiting.appendChild(retry);
+      var acts_ = el("div", "co-shared-acts");
+      if (SHARED.signin && failed && signedIn()) {
+        var again_ = el("button", "co-reopen", "Try again");
+        again_.addEventListener("click", function (event) {
+          event.preventDefault();
+          event.stopPropagation();
+          postComment(comment);
+          renderPopup();
+        });
+        acts_.appendChild(again_);
+      }
+      if (SHARED.signin && !signedIn()) {
+        var login_ = el("button", "co-reopen", "Sign in");
+        login_.addEventListener("click", function (event) {
+          event.preventDefault();
+          event.stopPropagation();
+          comment.awaitingSignin = true;
+          writeAll();
+          signIn();
+        });
+        acts_.appendChild(login_);
+      }
+      if (viaForm || failed) {
+        var retry = el("button", "co-reopen", viaForm && !failed ? "Open the form again" : "Use GitHub's form");
+        retry.addEventListener("click", function (event) {
+          event.preventDefault();
+          event.stopPropagation();
+          window.open(issueFormUrl(comment), "_blank", "noopener");
+        });
+        acts_.appendChild(retry);
+      }
+      waiting.appendChild(acts_);
       popup.appendChild(waiting);
     }
 
@@ -4662,15 +5127,33 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
     }
 
     /*
+     * Another screen of this application, by its address.
+     *
+     * Asked before the deck, because an application that keeps its screen
+     * in the address -- `?tab=settings`, `#/cart` -- draws that screen
+     * from it, and the address is the only way to ask for it. Its tabs may
+     * also be siblings shown one at a time, which reads as a deck, and when
+     * the deck was asked first the click swapped which tab panel was
+     * visible and left the application where it was: the tab bar, the
+     * query and everything drawn from it still on the old screen.
+     *
+     * A deck is not affected. Every comment in it carries the same route --
+     * its pages were never in the address bar -- so this says nothing, and
+     * the deck is turned below. Where both differ, the address is followed
+     * and the page is turned once the screen has arrived (`chaseMark`).
+     */
+    if (!onThisRoute(next)) {
+      crossTo(next);
+      return;
+    }
+
+    /*
      * Another page of a deck, which is this document and not a navigation.
      *
-     * Asked before the route, and that order matters as much as the one
-     * above. Every comment in a deck carries the same route -- the deck's
-     * pages were never in the address bar -- so `onThisRoute` says yes to
-     * all of them and this used to fall straight into the branch below: the
-     * card opened over whichever page happened to be up, `revealMark` found
-     * no pin to scroll to, and nothing turned the deck. The pin the
-     * reviewer had just clicked was on another page the whole time.
+     * Every comment in a deck carries the same route, so the route says
+     * nothing here; this used to be missing, and the card opened over
+     * whichever page happened to be up while the pin the reviewer had just
+     * clicked was on another page the whole time.
      */
     /*
      * The same question the pin is drawn by, so the two cannot disagree. It
@@ -4685,20 +5168,24 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
       return;
     }
 
-    if (onThisRoute(next)) {
-      // On a screen the frame is not showing: send the frame there first.
-      if (next.frame && !onFrameRoute(next) && sendFrameTo(next)) {
-        glide();
-        openPopup(next.id);
-        chaseMark(next);
-        return;
-      }
+    // On a screen the frame is not showing: send the frame there first.
+    if (next.frame && !onFrameRoute(next) && sendFrameTo(next)) {
       glide();
       openPopup(next.id);
-      revealMark(next);
+      chaseMark(next);
       return;
     }
-    crossTo(next);
+    // On the right address but another of its pages: turn the screen, as
+    // a deck is turned. See `onFrameView`.
+    if (next.frame && !onFrameView(next)) {
+      turnToFramePage(next);
+      return;
+    }
+    glide();
+    openPopup(next.id);
+    // On the address and the page, and still not on the screen: a trail to
+    // walk, a sheet to open, or a screen still drawing.
+    if (!revealMark(next) || !reached(next)) chaseMark(next);
   }
 
   /*
@@ -4741,6 +5228,24 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
    * deck mid-transition moves it again as the slide settles, and chasing is
    * already how the overlay waits out a screen drawing itself.
    */
+  /*
+   * Off to a mark on another page of a framed screen: the same steps as
+   * `turnToDeckPage`, in the frame's document.
+   *
+   * Turned before the card opens, so the card asks whether the comment's
+   * sheet is shut on the page it was left on, and brings it back or taps
+   * it open from there. That half stays best effort: the page is reached
+   * whether or not the sheet on it can be.
+   */
+  function turnToFramePage(next) {
+    var arrived = turnToView(next.fview, docFor(next));
+    frameBlocks = Object.create(null);
+    redrawForView();
+    glide();
+    openPopup(next.id);
+    if (!revealMark(next) || !arrived || !reached(next)) chaseMark(next);
+  }
+
   function turnToDeckPage(next) {
     var arrived = turnToView(next.view);
     // Unconditionally, not through `viewTurned`: the turn above has
@@ -4749,7 +5254,7 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
     redrawForView();
     glide();
     openPopup(next.id);
-    if (!revealMark(next) || !arrived) chaseMark(next);
+    if (!revealMark(next) || !arrived || !reached(next)) chaseMark(next);
   }
 
   /*
@@ -4782,7 +5287,7 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
   function crossTo(next) {
     var there = splitRoute(portableRoute(next.route));
     var here = splitRoute(currentRoute());
-    if (there.base !== here.base) {
+    if (routeKey(there.base) !== routeKey(here.base)) {
       var href = routeHref(there.base);
       location.href = href + deepQuery(href, next.id) + there.hash;
       return;
@@ -4898,8 +5403,14 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
    * looks a little sooner and a few times over, so the step reads as one
    * movement rather than a jump and then a correction.
    */
-  function chaseMark(comment) {
+  function chaseMark(comment, alreadyTapped) {
     var tries = 0;
+    var tapped = alreadyTapped === true;
+    // The taps from the address to the screen, made one per look; see
+    // `trailTo`. Only when the owner lets the overlay tap at all.
+    var trail = AUTO_REOPEN && comment.trail ? comment.trail : [];
+    var step = 0;
+    var misses = 0;
     (function look() {
       // The reviewer moved on, or the card was closed while the screen was
       // still drawing. Either way nothing here is wanted any more.
@@ -4907,9 +5418,72 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
       // A deck mid-transition may only settle on its new page after a frame
       // or two, so which page is up is re-asked on every look.
       checkView();
+      // A screen a tap has just drawn is stamped now, not on the watcher's
+      // next pass, or the next step of the trail cannot be found on it.
+      if (trail.length) {
+        var drawn = docFor(comment);
+        if (drawn && (STAMP_AT_RUNTIME || drawn !== document)) stampBlocks(drawn);
+        frameBlocks = Object.create(null);
+      }
       blocks = blockIndex();
+      /*
+       * The address reached, and the page under it still another one: an
+       * application whose screen is in the address, and whose tabs also
+       * read as a deck, has drawn its screen now. Turned only if the
+       * application did not get there itself.
+       */
+      if (comment.view && onThisRoute(comment) && !onThisView(comment)) {
+        turnToView(comment.view);
+        redrawForView();
+      }
+      /*
+       * A frame sent to another address loads its first page; the page the
+       * comment is on is turned to once it has.
+       */
+      if (comment.frame && comment.fview && onFrameRoute(comment) && !onFrameView(comment)) {
+        if (turnToView(comment.fview, docFor(comment))) frameBlocks = Object.create(null);
+      }
+      /*
+       * Not on the comment's screen yet, though on its address: the next
+       * tap of the trail that led there. Stopped as soon as the block is in
+       * sight, or the sheet it is in is shut and the control that opens it
+       * is here -- that tap is the opener's, below, made once. A step not
+       * drawn yet is waited for a little, and a step that never appears
+       * ends the trail rather than the chase.
+       */
+      if (
+        step < trail.length &&
+        (reached(comment) || (contextClosed(comment) && openerNode(comment)))
+      ) {
+        step = trail.length;
+      }
+      if (step < trail.length) {
+        var next = tappedNode(comment, trail[step].block);
+        if (next) {
+          tapNode(next);
+          step++;
+          misses = 0;
+          tries = 0;
+          window.setTimeout(look, 120);
+          return;
+        }
+        if (++misses > 10) step = trail.length;
+        else {
+          window.setTimeout(look, 70);
+          return;
+        }
+      }
       // A screen that has just loaded has its sheet to bring back now.
-      if (!peek) peekFor(comment);
+      if (!peek && peekFor(comment)) frameBlocks = Object.create(null);
+      /*
+       * Or to tap open, when that is what the owner asked for. Once per
+       * chase: the card was opened before this screen was here to ask, so
+       * `openPopup` could not, and a tap that did not raise it will not
+       * the second time either.
+       */
+      if (AUTO_REOPEN && !tapped && !peek && contextClosed(comment) && tapOpener(comment)) {
+        tapped = true;
+      }
       renderPins();
       if (selected === comment.id) placePopup(comment);
       if (revealMark(comment)) {
@@ -5003,7 +5577,46 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
     var left = at.left + 41;
     if (left + 360 > limit - 8) left = at.left - 360 - 8;
     popup.style.left = Math.max(8, left) + "px";
-    popup.style.top = Math.max(8, at.top - 32) + "px";
+    popup.style.top = keepInWindow(popup, Math.max(8, at.top - 32), at.top) + "px";
+  }
+
+  /*
+   * Where a card beside a pin goes vertically, so it ends inside the window.
+   *
+   * A card opens a little above its pin and hangs down from there, which is
+   * right until the pin is near the bottom of the window: then most of the
+   * card is below the edge, with the page's own end often stopping anyone
+   * scrolling to it. So a card that would cross the bottom is turned upward
+   * instead, its foot level with the point the pin marks, which keeps it
+   * beside the pin rather than somewhere else on screen. It never goes above
+   * the top of the window, which for a card taller than the window means its
+   * head shows and the card scrolls inside itself, as it already does.
+   *
+   * The toolbar counts as the edge when it is docked at the bottom and the
+   * card would be over it: a card raised only as far as the window's edge
+   * sat on top of it, hiding the buttons that switch out of comment mode.
+   *
+   * `top` is where it would go, and `point` is the pin's point, both in the
+   * page's coordinates. Measured, so it must be called with the card shown.
+   */
+  function keepInWindow(box, top, point) {
+    var height = box.offsetHeight;
+    if (!height) return top;
+    var first = window.pageYOffset + 8;
+    var last = window.pageYOffset + window.innerHeight - 8;
+    var bar = notch.getBoundingClientRect();
+    var card = box.getBoundingClientRect();
+    if (
+      bar.height &&
+      bar.top > window.innerHeight / 2 &&
+      card.left < bar.right &&
+      card.right > bar.left
+    ) {
+      last = Math.min(last, window.pageYOffset + bar.top - 8);
+    }
+    if (top + height <= last) return top;
+    var raised = Math.min(point + 8, last) - height;
+    return Math.max(first, Math.min(top, raised), 8);
   }
 
   /* --- the popup's own menu ----------------------------------------- */
@@ -5147,10 +5760,12 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
         cy: null,
         frame: null,
         froute: null,
+        fview: null,
         fx: null,
         fy: null,
         reveal: null,
         opener: null,
+        trail: null,
       };
 
       /*
@@ -5167,12 +5782,16 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
       if (hitDoc !== document && frameOf(hitDoc)) {
         point.frame = frameKeyOf(hitDoc);
         point.froute = frameRouteOf(hitDoc);
+        point.fview = currentViewKey(hitDoc) || null;
         var glass = glassOf(frameOf(hitDoc));
         point.fx = glass.width ? (clientX - glass.left) / glass.width : 0;
         point.fy = glass.height ? (clientY - glass.top) / glass.height : 0;
       }
 
       point.context = contextOf(hit);
+      // The taps since the address last changed; replaced below by the
+      // narrower trail for a pin inside a sheet.
+      point.trail = trailTo(hitDoc, null);
       if (point.context) {
         var holder = contextNode(point.context, hitDoc);
         if (holder) {
@@ -5182,16 +5801,9 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
            * recent, and outside the thing it opened -- a tap inside the
            * sheet was a tap on the sheet, not the one that raised it.
            */
-          if (
-            lastTap &&
-            lastTap.doc === hitDoc &&
-            Date.now() - lastTap.at < TAP_MEMORY_MS &&
-            lastTap.block &&
-            lastTap.node.isConnected &&
-            !holder.contains(lastTap.node)
-          ) {
-            point.opener = { block: lastTap.block, text: lastTap.text };
-          }
+          var tap = openerTap(holder, hitDoc);
+          if (tap) point.opener = { block: tap.block, text: tap.text };
+          point.trail = trailTo(hitDoc, holder);
           var area = topRect(holder);
           point.cx = area.width ? (clientX - area.left) / area.width : 0;
           point.cy = area.height ? (clientY - area.top) / area.height : 0;
@@ -5243,11 +5855,12 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
     var left = point.x + 41;
     if (left + 280 > limit - 8) left = point.x - 280 - 8;
     draft.style.left = Math.max(8, left) + "px";
-    draft.style.top = Math.max(8, point.y - 32) + "px";
 
     draftField.input.value = "";
     draftField.refresh();
     draft.hidden = false;
+    // Placed once shown, since keeping it in the window measures it.
+    draft.style.top = keepInWindow(draft, Math.max(8, point.y - 32), point.y) + "px";
     draftField.input.focus();
   }
 
@@ -5283,11 +5896,14 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
       // before frames were reached into reads exactly as it did.
       frame: point.frame || undefined,
       froute: point.frame ? point.froute : undefined,
+      fview: (point.frame && point.fview) || undefined,
       fx: point.frame ? point.fx : undefined,
       fy: point.frame ? point.fy : undefined,
       // What it takes to bring the context back; see `peekFor`.
       reveal: point.reveal || undefined,
       opener: point.opener || undefined,
+      // How to get from the address to the screen; see `trailTo`.
+      trail: point.trail && point.trail.length ? point.trail : undefined,
       x: point.x,
       y: point.y,
       rx: point.rx,
@@ -5317,7 +5933,17 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
        * marked as posting, until the issue it becomes is read back.
        */
       made.pending = true;
-      window.open(issueFormUrl(made), "_blank", "noopener");
+      if (!SHARED.signin) {
+        window.open(issueFormUrl(made), "_blank", "noopener");
+      } else if (readAuth()) {
+        postComment(made);
+      } else {
+        // Asked once the draft has closed, below; the buttons in it are
+        // clicks of their own, which is what a new tab needs.
+        window.setTimeout(function () {
+          askHowToPost(made);
+        }, 0);
+      }
     }
     writeAll();
     closeDraft();
@@ -5332,9 +5958,12 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
     // button for: the capture sheet would go over the page with no visible
     // way to take it off again.
     if (next === "comment" && !CAN_COMMENT) return;
+    if (next === "edit" && !EDIT) return;
+    if (mode === "edit" && next !== "edit") EDIT.exit();
     mode = next;
     capture.hidden = next !== "comment";
-    panel.hidden = next !== "review";
+    panel.hidden = next !== "review" && next !== "edit";
+    panel.setAttribute("data-content", next === "edit" ? "edit" : "review");
     if (next !== "comment") {
       closeDraft();
       setAim(null);
@@ -5348,6 +5977,21 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
     clearPanelOfNotch();
     placeNotch();
     render();
+    if (next === "edit") {
+      EDIT.enter({
+        shadow: shadow,
+        wrap: wrap,
+        notch: notch,
+        panel: {
+          slot: editSlot,
+          box: panel,
+          side: function () {
+            return side;
+          },
+          toggleSide: moveSide,
+        },
+      });
+    }
   }
 
   function indexOfMode(name) {
@@ -5382,7 +6026,9 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
     renderPanel();
   });
 
-  sideBtn.addEventListener("click", function () {
+  sideBtn.addEventListener("click", moveSide);
+
+  function moveSide() {
     side = side === "right" ? "left" : "right";
     panel.setAttribute("data-side", side);
     // Asked for on purpose, so the panel stays where it was sent and the
@@ -5391,7 +6037,7 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
     else placeNotch();
     writePrefs();
     renderPanel();
-  });
+  }
 
   /* --- resizing the panel -------------------------------------------- */
 
@@ -5470,11 +6116,26 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
      * whole, not about the list the panel is showing: exporting while a
      * filter is on still writes every comment out.
      */
+    if (SHARED && SHARED.signin) {
+      var auth = readAuth();
+      menu.appendChild(
+        auth
+          ? item(
+              "Sign out of GitHub" + (auth.login ? " (" + auth.login + ")" : ""),
+              ICONS.user,
+              null,
+              signOut,
+            )
+          : item("Sign in with GitHub", ICONS.user, null, signIn),
+      );
+      menu.appendChild(el("div", "co-menu-rule"));
+    }
+
     var out = item("Export comments", ICONS.download, null, exportComments);
-    if (!all.length) out.setAttribute("disabled", "");
+    if (!ownRows().length) out.setAttribute("disabled", "");
     out.setAttribute(
       "title",
-      all.length
+      ownRows().length
         ? "Write every comment in this review to a file"
         : "Nothing to export yet"
     );
@@ -6062,6 +6723,12 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
       return;
     }
 
+    if (key === "e") {
+      if (!EDIT) return;
+      event.preventDefault();
+      setMode("edit");
+      return;
+    }
     if (key === "c" && !CAN_COMMENT) return;
     if (key === "v" || key === "c" || key === "r") {
       event.preventDefault();
@@ -6620,6 +7287,7 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
       context: pin.context || null,
       frame: pin.frame || undefined,
       froute: pin.froute || null,
+      fview: pin.fview || undefined,
       fx: typeof pin.fx === "number" ? pin.fx : null,
       fy: typeof pin.fy === "number" ? pin.fy : null,
       x: typeof pin.x === "number" ? pin.x : 0,
@@ -6644,7 +7312,7 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
         key: SHARED.owner + "/" + SHARED.repo + "#" + issue.number,
         url:
           issue.html_url ||
-          "https://github.com/" + SHARED.owner + "/" + SHARED.repo + "/issues/" + issue.number,
+          SHARED.web + "/" + SHARED.owner + "/" + SHARED.repo + "/issues/" + issue.number,
         filedAt: issue.created_at || "",
       },
       replies: [],
@@ -6657,7 +7325,10 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
    * lets go of this browser's own comments that have now been posted: the
    * issue is the comment from here on.
    */
+  var lastIssues = [];
+
   function useSharedIssues(issues) {
+    lastIssues = issues;
     var rows = [];
     var posted = Object.create(null);
     for (var i = 0; i < issues.length; i++) {
@@ -6692,7 +7363,8 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
 
   function sharedPage(number) {
     return (
-      "https://api.github.com/repos/" +
+      SHARED.api +
+      "/repos/" +
       encodeURIComponent(SHARED.owner) +
       "/" +
       encodeURIComponent(SHARED.repo) +
@@ -6713,9 +7385,28 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
     if (cached && !force && Date.now() - cached.at < SHARED_TTL) return;
 
     sharedLoading = true;
+    withToken(function (token) {
+      // A private repository's issues are for signed-in readers only.
+      if (SHARED.private && !token) {
+        sharedLoading = false;
+        sharedError = SHARED.signin
+          ? "Sign in with GitHub to see this site's comments."
+          : "";
+        renderPanel();
+        return;
+      }
+      fetchShared(token);
+    });
+  }
+
+  function fetchShared(token) {
+    var headers = { Accept: "application/vnd.github+json" };
+    // Signed in, the reader has their own five thousand requests an hour,
+    // and a private repository's issues to read.
+    if (token) headers.Authorization = "Bearer " + token;
     var got = [];
     (function next(number) {
-      fetch(sharedPage(number), { headers: { Accept: "application/vnd.github+json" } })
+      fetch(sharedPage(number), { headers: headers })
         .then(function (response) {
           if (!response.ok) throw response.status;
           return response.json();
@@ -6773,9 +7464,25 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
    * the words it is about, a link to where it was left, and the marker.
    */
   function issueFormUrl(comment) {
+    var parts = issueParts(comment);
+    return (
+      SHARED.web +
+      "/" +
+      encodeURIComponent(SHARED.owner) +
+      "/" +
+      encodeURIComponent(SHARED.repo) +
+      "/issues/new?title=" +
+      encodeURIComponent(parts.title) +
+      "&body=" +
+      encodeURIComponent(parts.body)
+    );
+  }
+
+  /* The issue a comment becomes: its title and its body, marker included. */
+  function issueParts(comment) {
     var pin = { v: 1, id: comment.id, page: comment.page || SOURCE_PATH };
     var fields = [
-      "block", "blockText", "route", "view", "context", "frame", "froute",
+      "block", "blockText", "route", "view", "context", "frame", "froute", "fview",
       "rx", "ry", "cx", "cy", "fx", "fy", "x", "y", "priority",
     ];
     for (var i = 0; i < fields.length; i++) {
@@ -6800,16 +7507,326 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
 
     var first = text.split("\n")[0].replace(/\s+/g, " ").trim();
     var title = first.length > 80 ? first.slice(0, 79).replace(/\s+\S*$/, "") + "…" : first;
-    return (
-      "https://github.com/" +
-      encodeURIComponent(SHARED.owner) +
-      "/" +
-      encodeURIComponent(SHARED.repo) +
-      "/issues/new?title=" +
-      encodeURIComponent(title || "Review comment") +
-      "&body=" +
-      encodeURIComponent(body)
-    );
+    return { title: title || "Review comment", body: body };
+  }
+
+  /* --- signing in, through the owner's own Worker --------------------- */
+
+  /*
+   * With a sign-in service (see `examples/github-signin-worker`), a reader
+   * signs in with GitHub once and then posts from the page, rather than
+   * through a GitHub tab per comment. The Worker only ever makes the one
+   * exchange that needs the app's secret; everything else goes from here to
+   * GitHub directly, with the reader's own token.
+   *
+   * The token is kept in this site's local storage. It is a GitHub App
+   * token, so it can do no more than the owner's app was allowed -- issues,
+   * on the repositories the app was installed on -- and it expires within
+   * hours; the refresh token that renews it is what a reader signing out
+   * throws away.
+   */
+  var AUTH_KEY = "osp-github-auth";
+  var NONCE_KEY = "osp-auth-nonce";
+  var HASH_KEY = "osp-auth-hash";
+  var postErrors = Object.create(null);
+  var authNote = "";
+
+  function readAuth() {
+    try {
+      var raw = localStorage.getItem(AUTH_KEY);
+      var auth = raw ? JSON.parse(raw) : null;
+      return auth && typeof auth.access === "string" ? auth : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function writeAuth(auth) {
+    try {
+      if (auth) localStorage.setItem(AUTH_KEY, JSON.stringify(auth));
+      else localStorage.removeItem(AUTH_KEY);
+    } catch (e) {}
+  }
+
+  /* Tokens as the Worker hands them over, as the store keeps them. */
+  function storeTokens(tokens, login) {
+    var now = Date.now();
+    var auth = {
+      access: tokens.access_token,
+      // No expiry means a token that does not expire: an app with expiring
+      // tokens switched off, which is the owner's choice to make.
+      expiresAt: tokens.expires_in ? now + tokens.expires_in * 1000 : 0,
+      refresh: tokens.refresh_token || "",
+      refreshExpiresAt: tokens.refresh_token_expires_in
+        ? now + tokens.refresh_token_expires_in * 1000
+        : 0,
+      login: login || "",
+    };
+    writeAuth(auth);
+    return auth;
+  }
+
+  function signedIn() {
+    return !!(SHARED && SHARED.signin && readAuth());
+  }
+
+  /*
+   * A token that works now, renewed through the Worker when it has run out,
+   * or null: never signed in, signed out, or the renewal refused.
+   */
+  function withToken(then) {
+    var auth = SHARED && SHARED.signin ? readAuth() : null;
+    if (!auth) return then(null);
+    if (!auth.expiresAt || auth.expiresAt - 60000 > Date.now()) return then(auth.access);
+    if (!auth.refresh || (auth.refreshExpiresAt && auth.refreshExpiresAt < Date.now())) {
+      writeAuth(null);
+      return then(null);
+    }
+    fetch(SHARED.signin + "/refresh", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ refresh_token: auth.refresh }),
+    })
+      .then(function (response) {
+        return response.ok ? response.json() : null;
+      })
+      .then(function (tokens) {
+        if (!tokens || !tokens.access_token) {
+          writeAuth(null);
+          then(null);
+          return;
+        }
+        then(storeTokens(tokens, auth.login).access);
+      })
+      .catch(function () {
+        then(null);
+      });
+  }
+
+  function randomNonce() {
+    var out = "";
+    var chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+    var bytes = new Uint8Array(24);
+    if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(bytes);
+    else for (var i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+    for (var j = 0; j < bytes.length; j++) out += chars.charAt(bytes[j] % chars.length);
+    return out;
+  }
+
+  /*
+   * Off to GitHub, through the Worker, and back to this page. The fragment
+   * the page had is put back afterwards: on a prototype it is the screen.
+   */
+  function signIn() {
+    if (!SHARED || !SHARED.signin) return;
+    var nonce = randomNonce();
+    try {
+      sessionStorage.setItem(NONCE_KEY, nonce);
+      sessionStorage.setItem(HASH_KEY, location.hash || "");
+    } catch (e) {}
+    location.href =
+      SHARED.signin +
+      "/login?return=" +
+      encodeURIComponent(location.href.split("#")[0]) +
+      "&nonce=" +
+      nonce;
+  }
+
+  function signOut() {
+    writeAuth(null);
+    render();
+  }
+
+  function decodeAuth(value) {
+    try {
+      var padded = value.replace(/-/g, "+").replace(/_/g, "/");
+      var binary = atob(padded + "===".slice((padded.length + 3) % 4));
+      var bytes = new Uint8Array(binary.length);
+      for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(bytes));
+    } catch (e) {
+      return null;
+    }
+  }
+
+  /*
+   * Back from signing in: the tokens are in the fragment, which no server
+   * saw. Taken out of the address at once, checked against the nonce this
+   * tab sent -- a link somebody else built, carrying their tokens, would
+   * sign a reader in as them -- and then whatever was waiting is posted.
+   */
+  function finishSignIn() {
+    if (!SHARED || !SHARED.signin) return;
+    var match = /(?:^#|&)osp-auth=([^&]+)/.exec(location.hash || "");
+    if (!match) return;
+    var data = decodeAuth(match[1]);
+    var expected = "";
+    var saved = "";
+    try {
+      expected = sessionStorage.getItem(NONCE_KEY) || "";
+      saved = sessionStorage.getItem(HASH_KEY) || "";
+      sessionStorage.removeItem(NONCE_KEY);
+      sessionStorage.removeItem(HASH_KEY);
+    } catch (e) {}
+    try {
+      history.replaceState(history.state, "", location.pathname + location.search + saved);
+      // A router that read the address while it held the tokens reads it again.
+      window.dispatchEvent(new HashChangeEvent("hashchange"));
+    } catch (e) {}
+
+    if (!data || !expected || data.nonce !== expected) return;
+    if (data.error || !data.access_token) {
+      authNote = data.error === "cancelled" ? "Sign-in was cancelled." : "GitHub did not sign you in.";
+      return;
+    }
+    storeTokens(data, "");
+    fetch(SHARED.api + "/user", {
+      headers: { Authorization: "Bearer " + data.access_token, Accept: "application/vnd.github+json" },
+    })
+      .then(function (response) {
+        return response.ok ? response.json() : null;
+      })
+      .then(function (user) {
+        if (user && user.login) {
+          var auth = readAuth();
+          if (auth) {
+            auth.login = user.login;
+            writeAuth(auth);
+          }
+          // Posted as them on GitHub, so named as them here too.
+          if (!author) {
+            author = user.login;
+            writeName(user.login);
+          }
+        }
+      })
+      .catch(function () {})
+      .then(function () {
+        postWaiting();
+        loadShared(true);
+      });
+  }
+
+  /* The comments that were waiting for the reader to sign in. */
+  function postWaiting() {
+    for (var i = 0; i < all.length; i++) {
+      var row = all[i];
+      if (row.shared || !row.pending || !row.awaitingSignin) continue;
+      delete row.awaitingSignin;
+      postComment(row);
+    }
+    writeAll();
+  }
+
+  /*
+   * Posts a comment as an issue, as the signed-in reader. What GitHub hands
+   * back is the issue, which goes straight into the list in place of the
+   * comment it was: nobody waits for the next fetch to see it.
+   */
+  function postComment(comment) {
+    delete postErrors[comment.id];
+    withToken(function (token) {
+      if (!token) {
+        postErrors[comment.id] = "Sign in with GitHub again to post this.";
+        redrawCard(comment);
+        return;
+      }
+      var parts = issueParts(comment);
+      fetch(
+        SHARED.api +
+          "/repos/" +
+          encodeURIComponent(SHARED.owner) +
+          "/" +
+          encodeURIComponent(SHARED.repo) +
+          "/issues",
+        {
+          method: "POST",
+          headers: {
+            Authorization: "Bearer " + token,
+            Accept: "application/vnd.github+json",
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ title: parts.title, body: parts.body }),
+        },
+      )
+        .then(function (response) {
+          return response
+            .json()
+            .catch(function () {
+              return null;
+            })
+            .then(function (issue) {
+              return { ok: response.ok, status: response.status, issue: issue };
+            });
+        })
+        .then(function (result) {
+          if (result.ok && result.issue && result.issue.number) {
+            addIssue(trimIssue(result.issue));
+            return;
+          }
+          if (result.status === 401) writeAuth(null);
+          postErrors[comment.id] =
+            result.status === 401
+              ? "Your GitHub sign-in has run out. Sign in again to post this."
+              : result.status === 403 || result.status === 404
+                ? "GitHub would not take it from this sign-in. The site's GitHub app may not be installed on " +
+                  SHARED.owner + "/" + SHARED.repo + ". Post it through GitHub's form instead."
+                : "GitHub did not take it (" + result.status + ").";
+          redrawCard(comment);
+        })
+        .catch(function () {
+          postErrors[comment.id] = "Could not reach GitHub to post this.";
+          redrawCard(comment);
+        });
+    });
+  }
+
+  function redrawCard(comment) {
+    if (selected === comment.id) renderPopup();
+    renderPins();
+  }
+
+  /* An issue just made, into the list and the visit's copy, ahead of a fetch. */
+  function addIssue(issue) {
+    var cached = readSharedCache();
+    var issues = (cached ? cached.issues : lastIssues).slice();
+    issues.unshift(issue);
+    writeSharedCache(issues);
+    useSharedIssues(issues);
+  }
+
+  /*
+   * How a comment gets to GitHub when the reader is not signed in yet, on a
+   * site with a sign-in service: sign in once, or this one through the form.
+   */
+  function askHowToPost(comment) {
+    openModal("Post to GitHub", function (body) {
+      body.appendChild(
+        el(
+          "p",
+          null,
+          "Comments on this site are GitHub issues on " +
+            SHARED.owner + "/" + SHARED.repo +
+            ". Sign in with GitHub once to post from this page, or post this one through GitHub's own form.",
+        ),
+      );
+      var go = el("button", "co-submit", "Sign in with GitHub");
+      go.addEventListener("click", function () {
+        comment.awaitingSignin = true;
+        writeAll();
+        closeModal();
+        signIn();
+      });
+      var form = el("button", "co-reopen", "Use GitHub's form");
+      form.addEventListener("click", function () {
+        closeModal();
+        window.open(issueFormUrl(comment), "_blank", "noopener");
+      });
+      var row = el("div", "co-shared-note");
+      row.appendChild(form);
+      row.appendChild(go);
+      body.appendChild(row);
+    });
   }
 
   /* --- arriving from another page's panel ---------------------------- */
@@ -6851,11 +7868,19 @@ var OSP_OVERLAY_CSS="\n:host { all: initial; }\n\n.osp-overlay {\n  /* Correctio
     // clicked the row in should still be open when they arrive.
     setMode("review");
     openPopup(comment.id);
-    revealMark(comment);
+    /*
+     * An application loaded at the comment's address draws its screen in
+     * its own time, and may need its page turned or its sheet brought back
+     * once it has; `chaseMark` waits for all three, as it does for a step
+     * within the page.
+     */
+    if (!revealMark(comment) || !reached(comment)) chaseMark(comment);
   }
 
-  setMode("view");
+  // Edit mode survives a reload, which is what "Reload to keep editing" is.
+  setMode(EDIT && !hidden && EDIT.resume() ? "edit" : "view");
   showWanted();
   pull();
+  finishSignIn();
   loadShared(false);
 })();
