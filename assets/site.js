@@ -1,6 +1,51 @@
 (function () {
   var root = document.documentElement;
 
+  /* --- what this browser keeps, per site --------------------------- *
+     One origin can serve several sites: a project site beside its owner's
+     other projects, or a main site with another publish in a folder of it.
+     They all share one localStorage, so what is about one site -- which
+     pages were seen, which folders are open -- is kept under a key with
+     the site's own root path in it. Theme, width, view and wrapping are
+     the reader's taste rather than a site's state, and stay shared.
+
+     The root is where this script is served from, one folder up from
+     assets/site.js. Read once, here, while currentScript is still this
+     script. Opened from disk there is no root to tell sites apart by and
+     the plain key is used, as it always was.
+
+     A key written before sites were told apart is read once as a
+     fallback, so a returning reader keeps their state; from then on the
+     site's own key is the one written. */
+  var siteScript =
+    document.currentScript || document.querySelector('script[src$="assets/site.js"]');
+  var siteRoot = null;
+  try {
+    if (siteScript && /^https?:/.test(siteScript.src)) siteRoot = new URL("../", siteScript.src);
+  } catch (e) {}
+
+  function siteKey(name) {
+    return siteRoot ? name + ":" + siteRoot.pathname : name;
+  }
+
+  function storeOf(kind) {
+    return kind === "session" ? window.sessionStorage : window.localStorage;
+  }
+
+  function readSiteItem(kind, name) {
+    try {
+      var store = storeOf(kind);
+      var own = store.getItem(siteKey(name));
+      return own !== null || !siteRoot ? own : store.getItem(name);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function writeSiteItem(kind, name, value) {
+    try { storeOf(kind).setItem(siteKey(name), value); } catch (e) {}
+  }
+
   /* Whether a box is laid out, which is not a question offsetParent can
      answer. It is null for every position:fixed element, so a fixed box
      standing over the whole viewport reported itself as not there.
@@ -622,14 +667,14 @@
       foldBtn.setAttribute("title", label);
     };
     var wasFolded = false;
-    try { wasFolded = sessionStorage.getItem(OUTLINE_FOLD_KEY) === "1"; } catch (e) {}
+    wasFolded = readSiteItem("session", OUTLINE_FOLD_KEY) === "1";
     setFolded(wasFolded);
     outlineTools.hidden = false;
 
     foldBtn.addEventListener("click", function () {
       var folded = !outlineList.classList.contains("osp-outline-collapsed");
       setFolded(folded);
-      try { sessionStorage.setItem(OUTLINE_FOLD_KEY, folded ? "1" : "0"); } catch (e) {}
+      writeSiteItem("session", OUTLINE_FOLD_KEY, folded ? "1" : "0");
       update();
     });
   }
@@ -765,10 +810,10 @@
       for (var f = 0; f < folders.length; f++) {
         if (folders[f].open) open.push(folders[f].getAttribute("data-osp-folder"));
       }
-      try { sessionStorage.setItem(OPEN_KEY, JSON.stringify(open)); } catch (e) {}
+      writeSiteItem("session", OPEN_KEY, JSON.stringify(open));
     };
     var revealOn = function () {
-      try { return localStorage.getItem(REVEAL_KEY) !== "off"; } catch (e) { return true; }
+      return readSiteItem("local", REVEAL_KEY) !== "off";
     };
     var reveal = function () {
       var here = treeBody.querySelector(".osp-tree .osp-current");
@@ -787,7 +832,7 @@
 
     restoring = true;
     var saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem(OPEN_KEY)); } catch (e) {}
+    try { saved = JSON.parse(readSiteItem("session", OPEN_KEY)); } catch (e) {}
     if (saved && saved.length !== undefined) {
       for (var o = 0; o < folders.length; o++) {
         folders[o].open = saved.indexOf(folders[o].getAttribute("data-osp-folder")) >= 0;
@@ -813,7 +858,7 @@
     });
     revealBtn.addEventListener("click", function () {
       var on = !revealOn();
-      try { localStorage.setItem(REVEAL_KEY, on ? "on" : "off"); } catch (e) {}
+      writeSiteItem("local", REVEAL_KEY, on ? "on" : "off");
       revealBtn.setAttribute("aria-pressed", String(on));
       /* Switching it on is also asking for it now. */
       if (on) { reveal(); saveOpen(); }
@@ -1538,12 +1583,6 @@
      not run this script, so following the link is the only moment there
      is to record it. */
   var SEEN_KEY = "osp-seen";
-  var script =
-    document.currentScript || document.querySelector('script[src$="assets/site.js"]');
-  var siteRoot = null;
-  try {
-    if (script && /^https?:/.test(script.src)) siteRoot = new URL("../", script.src);
-  } catch (e) {}
 
   function pageKey(href) {
     if (!siteRoot) return null;
@@ -1562,7 +1601,7 @@
 
   function readSeen() {
     try {
-      var raw = JSON.parse(localStorage.getItem(SEEN_KEY) || "null");
+      var raw = JSON.parse(readSiteItem("local", SEEN_KEY) || "null");
       return raw && typeof raw === "object" ? raw : null;
     } catch (e) {
       return null;
@@ -1570,7 +1609,7 @@
   }
 
   function writeSeen(seen) {
-    try { localStorage.setItem(SEEN_KEY, JSON.stringify(seen)); } catch (e) {}
+    writeSiteItem("local", SEEN_KEY, JSON.stringify(seen));
   }
 
   function markChanges(pages) {
