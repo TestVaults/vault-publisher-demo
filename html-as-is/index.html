@@ -2,115 +2,74 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A page that styles itself</title>
-
-<!-- 1. A separate stylesheet, referenced by a relative path. The file travels
-     with this page and the path is never rewritten, so this keeps working. -->
-<link rel="stylesheet" href="styles.css">
-
-<!-- 2. A style block. Published exactly as written, including the url(). -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Protected</title>
 <style>
-  .panel {
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 1.25rem 1.5rem;
-    /* 3. url() inside a style block. The file it names travels too, even
-       though no src or href attribute mentions it anywhere. */
-    background-image: url(art/texture.svg);
-    background-repeat: repeat;
-  }
-
-  .swatch {
-    display: inline-block;
-    width: 1.5rem;
-    height: 1.5rem;
-    border-radius: 50%;
-    vertical-align: -0.3rem;
-  }
-:root {
-  --space-1: 18px;
-}
+:root { color-scheme: light dark;
+  --bg: #fbfbfa; --fg: #14171a; --fg-2: #646b74; --line: #dcdfe3;
+  --field: #fff; --ink: #15181c; --bad: #b3261e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0f1113; --fg: #e9ecef; --fg-2: #8b949e; --line: #2a2f35; --field: #16191d; --ink: #e9ecef; --bad: #ff6b5e; } }
+:root[data-theme="dark"] { color-scheme: dark; --bg: #0f1113; --fg: #e9ecef; --fg-2: #8b949e; --line: #2a2f35; --field: #16191d; --ink: #e9ecef; --bad: #ff6b5e; }
+:root[data-theme="light"] { color-scheme: light; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; display: grid;
+  place-items: center; padding: 28px; background: var(--bg); color: var(--fg);
+  caret-color: var(--ink);
+  font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+::selection { background: color-mix(in srgb, var(--ink) 18%, transparent); }
+main { width: 100%; max-width: 22rem; }
+.mark { color: var(--fg-2); margin-bottom: 18px; }
+h1 { margin: 0 0 8px; font-size: 20px; font-weight: 600; letter-spacing: -0.016em; }
+.lead { margin: 0 0 20px; color: var(--fg-2); font-size: 14px; }
+form { position: relative; }
+input { width: 100%; height: 46px; padding: 0 46px 0 14px; border: 1px solid var(--line);
+  border-radius: 10px; background: var(--field); color: var(--fg); font: inherit;
+  font-size: 15px; letter-spacing: 0.06em; transition: border-color 140ms ease, box-shadow 140ms ease; }
+input::placeholder { color: var(--fg-2); letter-spacing: 0; }
+input:focus { outline: none; border-color: var(--ink);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ink) 15%, transparent); }
+button { position: absolute; top: 50%; right: 6px; transform: translateY(-50%);
+  display: grid; place-items: center; width: 34px; height: 34px; border: 0;
+  border-radius: 8px; background: transparent; color: var(--fg-2); cursor: pointer;
+  transition: background 130ms ease, color 130ms ease; }
+button:hover { background: color-mix(in srgb, var(--ink) 10%, transparent); color: var(--fg); }
+button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+button:disabled { cursor: default; color: var(--fg-2); background: transparent; }
+/* Busy, from the one hook the unlock script sets. */
+.track { position: absolute; left: 1px; right: 1px; bottom: 1px; height: 2px;
+  border-radius: 0 0 9px 9px; overflow: hidden; opacity: 0; transition: opacity 120ms ease; }
+.track i { display: block; height: 100%; width: 0; background: var(--ink); }
+form:has(button:disabled) .track { opacity: 1; }
+form:has(button:disabled) .track i { animation: osp-fill 2.4s cubic-bezier(.16,1,.3,1) forwards; }
+form:has(button:disabled) input { border-color: var(--ink); }
+@keyframes osp-fill { from { width: 0 } to { width: 100% } }
+@media (prefers-reduced-motion: reduce) {
+  form:has(button:disabled) .track i { animation: none; width: 100%; opacity: .5 } }
+/* [hidden] is a UA rule at attribute specificity; a class that sets
+   display beats it, which would put the failure on screen before one. */
+.err[hidden] { display: none; }
+.err { display: flex; gap: 7px; align-items: flex-start; margin: 12px 0 0;
+  color: var(--bad); font-size: 13px; }
+.err::before { content: ""; flex: none; width: 3px; align-self: stretch;
+  border-radius: 2px; background: var(--bad); }
+noscript { display: block; margin-top: 14px; color: var(--fg-2); font-size: 13px; }
 </style>
 </head>
-
 <body>
 <main>
-
-<h1 style="letter-spacing: -0.02em; font-weight: 650">A page that styles itself</h1>
-
-<p class="lede">
-  This file is published byte for byte. Nothing on this page was rendered,
-  wrapped in the site's shell, or styled by the site's stylesheet &mdash; what
-  you are reading is the file as it sits in the vault.
-</p>
-
-<div class="panel">
-  <h2>Four ways to style a page, all of them kept</h2>
-  <ol>
-    <li>A separate stylesheet: the type on this page comes from
-      <code>styles.css</code>.</li>
-    <li>A <code>&lt;style&gt;</code> block: this panel's border and radius.</li>
-    <li style="font-size: var(--space-1)">A <code>url()</code> in that block: the panel's background texture. Happily ever after. to be continued</li>
-    <li>A <code>style</code> attribute: the heading's letter-spacing, and the
-      circle below.
-      <!-- 4. url() in a style attribute. Found the same way. -->
-      <span class="swatch" style="background-image: url(art/badge.svg)"></span>
-    </li>
-  </ol>
-</div>
-
-<h2>Images, including the ones only srcset names</h2>
-
-<figure>
-  <img src="art/panel.svg" alt="A placeholder panel" width="320" height="120">
-  <figcaption>Referenced by <code>src</code>.</figcaption>
-</figure>
-
-<figure>
-  <img srcset="art/panel.svg 1x, art/panel-wide.svg 2x"
-       src="art/panel.svg"
-       alt="A placeholder panel" width="320" height="120">
-  <figcaption>
-    Both candidates in the <code>srcset</code> travel, descriptors and all.
-  </figcaption>
-</figure>
-
-<h2>Links, and which ones work</h2>
-
-<ul>
-  <li>
-    <a href="charts/trend.html">A second page in a subfolder</a> &mdash; another
-    file published as-is. The folder structure is mirrored, so this link needs
-    no rewriting and the build report says nothing about it.
-  </li>
-  <li>
-    <a href="page-linked-from-a-note.md">A link written to a note's Markdown</a>
-    &mdash; <strong>deliberately wrong.</strong> A note is published as its
-    <code>.html</code> page, never as source, so this one cannot resolve. Look
-    for it by name in the build report, which says where to point it instead.
-  </li>
-  <li>
-    <a href="https://example.com/">An external link</a> &mdash; left exactly as
-    written, like every absolute URL.
-  </li>
-</ul>
-
-<h2>Scripts run too</h2>
-
-<p>
-  <button type="button" data-count>Clicked 0 times</button>
-  <span class="note">Driven by <code>app.js</code>, which travels as well.</span>
-</p>
-
+<div class="mark"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10.5" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></div>
+<h1>Password needed</h1>
+<p class="lead">This page is locked. Ask whoever sent you the link if you don't have the password.</p>
+<form id="osp-unlock-form">
+<input id="osp-unlock-password" type="password" autocomplete="current-password" aria-label="Password" placeholder="Password" required autofocus>
+<button id="osp-unlock-button" type="submit" aria-label="Unlock"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12 6 6 6-6 6"/></svg></button>
+<span class="track" aria-hidden="true"><i></i></span>
+</form>
+<p class="err" id="osp-unlock-error" role="alert" hidden><span>That's not the right password. Try again.</span></p>
+<noscript>This page needs JavaScript to unlock.</noscript>
 </main>
-
-<!-- 5. A script beside the page. Carried like any other referenced file. -->
-<script src="app.js"></script>
+<script id="osp-locked" type="application/json">{"v":1,"salt":"vBxCloAi6M/Py/laxLzQNg==","iterations":600000,"iv":"WDxia9yuo5LBPtFB","data":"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","root":"../"}</script>
+<script src="../assets/unlock.js"></script>
 </body>
 </html>
-
-<!-- osp-review:start -- added by the publisher; not in the source file -->
-<meta name="osp-review" content="{&quot;sourcePath&quot;:&quot;html-as-is/index.html&quot;,&quot;page&quot;:&quot;html-as-is/index.html&quot;,&quot;site&quot;:&quot;Spike Site&quot;,&quot;reviewer&quot;:&quot;&quot;,&quot;tracker&quot;:&quot;&quot;,&quot;stamp&quot;:true,&quot;published&quot;:true,&quot;autoReopen&quot;:true,&quot;shared&quot;:{&quot;owner&quot;:&quot;TestVaults&quot;,&quot;repo&quot;:&quot;vault-publisher-demo&quot;,&quot;api&quot;:&quot;https://api.github.com&quot;,&quot;web&quot;:&quot;https://github.com&quot;}}">
-<script src="../assets/overlay.js"></script>
-<!-- osp-review:end -->

@@ -2,21 +2,74 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Script-loaded assets</title>
-<style>body{font-family:system-ui,sans-serif;max-width:40rem;margin:2rem auto;padding:0 1rem}.row{margin:.5rem 0}.ok{color:#0a7d32}.bad{color:#b3261e}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Protected</title>
+<style>
+:root { color-scheme: light dark;
+  --bg: #fbfbfa; --fg: #14171a; --fg-2: #646b74; --line: #dcdfe3;
+  --field: #fff; --ink: #15181c; --bad: #b3261e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0f1113; --fg: #e9ecef; --fg-2: #8b949e; --line: #2a2f35; --field: #16191d; --ink: #e9ecef; --bad: #ff6b5e; } }
+:root[data-theme="dark"] { color-scheme: dark; --bg: #0f1113; --fg: #e9ecef; --fg-2: #8b949e; --line: #2a2f35; --field: #16191d; --ink: #e9ecef; --bad: #ff6b5e; }
+:root[data-theme="light"] { color-scheme: light; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; display: grid;
+  place-items: center; padding: 28px; background: var(--bg); color: var(--fg);
+  caret-color: var(--ink);
+  font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+::selection { background: color-mix(in srgb, var(--ink) 18%, transparent); }
+main { width: 100%; max-width: 22rem; }
+.mark { color: var(--fg-2); margin-bottom: 18px; }
+h1 { margin: 0 0 8px; font-size: 20px; font-weight: 600; letter-spacing: -0.016em; }
+.lead { margin: 0 0 20px; color: var(--fg-2); font-size: 14px; }
+form { position: relative; }
+input { width: 100%; height: 46px; padding: 0 46px 0 14px; border: 1px solid var(--line);
+  border-radius: 10px; background: var(--field); color: var(--fg); font: inherit;
+  font-size: 15px; letter-spacing: 0.06em; transition: border-color 140ms ease, box-shadow 140ms ease; }
+input::placeholder { color: var(--fg-2); letter-spacing: 0; }
+input:focus { outline: none; border-color: var(--ink);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ink) 15%, transparent); }
+button { position: absolute; top: 50%; right: 6px; transform: translateY(-50%);
+  display: grid; place-items: center; width: 34px; height: 34px; border: 0;
+  border-radius: 8px; background: transparent; color: var(--fg-2); cursor: pointer;
+  transition: background 130ms ease, color 130ms ease; }
+button:hover { background: color-mix(in srgb, var(--ink) 10%, transparent); color: var(--fg); }
+button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+button:disabled { cursor: default; color: var(--fg-2); background: transparent; }
+/* Busy, from the one hook the unlock script sets. */
+.track { position: absolute; left: 1px; right: 1px; bottom: 1px; height: 2px;
+  border-radius: 0 0 9px 9px; overflow: hidden; opacity: 0; transition: opacity 120ms ease; }
+.track i { display: block; height: 100%; width: 0; background: var(--ink); }
+form:has(button:disabled) .track { opacity: 1; }
+form:has(button:disabled) .track i { animation: osp-fill 2.4s cubic-bezier(.16,1,.3,1) forwards; }
+form:has(button:disabled) input { border-color: var(--ink); }
+@keyframes osp-fill { from { width: 0 } to { width: 100% } }
+@media (prefers-reduced-motion: reduce) {
+  form:has(button:disabled) .track i { animation: none; width: 100%; opacity: .5 } }
+/* [hidden] is a UA rule at attribute specificity; a class that sets
+   display beats it, which would put the failure on screen before one. */
+.err[hidden] { display: none; }
+.err { display: flex; gap: 7px; align-items: flex-start; margin: 12px 0 0;
+  color: var(--bad); font-size: 13px; }
+.err::before { content: ""; flex: none; width: 3px; align-self: stretch;
+  border-radius: 2px; background: var(--bad); }
+noscript { display: block; margin-top: 14px; color: var(--fg-2); font-size: 13px; }
+</style>
 </head>
 <body>
-<h1>Script-loaded assets</h1>
-<p>Nothing below is named in this page's HTML. A script builds every path at runtime.</p>
-<div class="row">Image: <span id="img-status">waiting</span></div>
-<div id="photo"></div>
-<div class="row">JSON via fetch(): <span id="data-status">waiting</span></div>
-<div class="row">Module chunks: <span id="chunk-status">waiting</span></div>
-<script type="module" src="app.js"></script>
+<main>
+<div class="mark"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10.5" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></div>
+<h1>Password needed</h1>
+<p class="lead">This page is locked. Ask whoever sent you the link if you don't have the password.</p>
+<form id="osp-unlock-form">
+<input id="osp-unlock-password" type="password" autocomplete="current-password" aria-label="Password" placeholder="Password" required autofocus>
+<button id="osp-unlock-button" type="submit" aria-label="Unlock"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12 6 6 6-6 6"/></svg></button>
+<span class="track" aria-hidden="true"><i></i></span>
+</form>
+<p class="err" id="osp-unlock-error" role="alert" hidden><span>That's not the right password. Try again.</span></p>
+<noscript>This page needs JavaScript to unlock.</noscript>
+</main>
+<script id="osp-locked" type="application/json">{"v":1,"salt":"vBxCloAi6M/Py/laxLzQNg==","iterations":600000,"iv":"AxSG7shCKEccdcbd","data":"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","root":"../"}</script>
+<script src="../assets/unlock.js"></script>
 </body>
 </html>
-
-<!-- osp-review:start -- added by the publisher; not in the source file -->
-<meta name="osp-review" content="{&quot;sourcePath&quot;:&quot;script-assets/index.html&quot;,&quot;page&quot;:&quot;script-assets/index.html&quot;,&quot;site&quot;:&quot;Spike Site&quot;,&quot;reviewer&quot;:&quot;&quot;,&quot;tracker&quot;:&quot;&quot;,&quot;stamp&quot;:true,&quot;published&quot;:true,&quot;autoReopen&quot;:true,&quot;shared&quot;:{&quot;owner&quot;:&quot;TestVaults&quot;,&quot;repo&quot;:&quot;vault-publisher-demo&quot;,&quot;api&quot;:&quot;https://api.github.com&quot;,&quot;web&quot;:&quot;https://github.com&quot;}}">
-<script src="../assets/overlay.js"></script>
-<!-- osp-review:end -->
